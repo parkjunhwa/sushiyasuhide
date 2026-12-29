@@ -101,6 +101,11 @@ body {
     transform: none !important;
   }
 
+  .approach-shop,
+  .approach-shop-enter {
+    transform: none !important;
+  }
+
   .approach-shop {
     transform: translate3d(-50%, 0, 0) scale(1) !important;
   }
@@ -228,10 +233,11 @@ body {
 }
 
 .approach-shop-image {
+  --approach-mask: 1;
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    #000 16%,
+    #000 calc(16% * var(--approach-mask)),
     #000 100%
   );
 }
