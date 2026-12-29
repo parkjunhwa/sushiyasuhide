@@ -106,18 +106,17 @@ export function MusicToggle({ onLabel, offLabel }: MusicToggleProps) {
     <Button
       type="button"
       variant="outline"
-      size="sm"
+      size="icon"
       onClick={toggle}
       aria-pressed={playing}
       aria-label={playing ? offLabel : onLabel}
-      className="max-w-[9.5rem] shrink-0 px-2.5 text-xs sm:max-w-none sm:px-4 sm:text-sm"
+      className="shrink-0"
     >
       {playing ? (
-        <Volume2 className="h-4 w-4 shrink-0 text-[#b18c58]" />
+        <Volume2 className="h-4 w-4 text-[#b18c58]" />
       ) : (
-        <VolumeX className="h-4 w-4 shrink-0 text-[#b18c58]" />
+        <VolumeX className="h-4 w-4 text-[#b18c58]" />
       )}
-      <span className="truncate">{playing ? offLabel : onLabel}</span>
     </Button>
   )
 }

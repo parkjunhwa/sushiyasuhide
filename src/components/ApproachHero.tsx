@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { NightSea } from "@/components/NightSea"
+import { ScrollCue } from "@/components/ScrollCue"
 import {
   smoothstep,
   stickyProgress,
@@ -81,6 +82,7 @@ export function ApproachHero({ imageSrc, imageAlt, children }: ApproachHeroProps
             {children}
           </div>
         </div>
+        <ScrollCue />
       </div>
     </section>
   )

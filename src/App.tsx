@@ -3,23 +3,16 @@ import {
   Clock3,
   Globe,
   MapPin,
-  Navigation,
   Phone,
   UserRound,
 } from "lucide-react"
 import { ApproachHero } from "@/components/ApproachHero"
 import { BreathingCursor } from "@/components/BreathingCursor"
+import { DirectionsPage } from "@/components/DirectionsPage"
+import { MenuDialog } from "@/components/MenuDialog"
 import { MusicToggle } from "@/components/MusicToggle"
-import { ParallaxImage } from "@/components/ParallaxImage"
-import { RoomApproach } from "@/components/RoomApproach"
+import { PhotoRiver } from "@/components/PhotoRiver"
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,12 +21,12 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { galleryPhotos } from "@/data/gallery"
 import { categories, menuItems, type MenuItem } from "@/data/menu"
 import { copy, languages, type Lang } from "@/i18n"
 
-const MAP_QUERY = "1 Apple Park Way, Cupertino, CA 95014"
+const MAP_QUERY = "5255 Peachtree Blvd Suite 106, Chamblee, GA 30341"
 const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=15&output=embed`
-const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
 
 type SectionId = "intro" | "menu" | "directions"
 
@@ -131,18 +124,18 @@ export default function App() {
               <img
                 src="/logos/logo-vertical-light.svg"
                 alt="Sushi Yasuhide"
-                className="mx-auto mb-6 w-[min(68vw,240px)] sm:mb-8 sm:w-[min(78vw,340px)]"
+                className="hero-reveal-logo mx-auto mb-6 w-[min(68vw,240px)] sm:mb-8 sm:w-[min(78vw,340px)]"
               />
-              <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl md:text-4xl">
+              <p className="hero-reveal-item hero-reveal-kicker font-script text-2xl text-[#f3d7a1] sm:text-3xl md:text-4xl">
                 {t.heroKicker}
               </p>
-              <h1 className="font-title mt-3 max-w-3xl text-center text-3xl tracking-tight sm:text-4xl md:text-6xl">
+              <h1 className="hero-reveal-item hero-reveal-title font-title mt-3 max-w-3xl text-center text-3xl tracking-tight sm:text-4xl md:text-6xl">
                 {t.heroTitle}
               </h1>
-              <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-7 text-white/75 sm:mt-5 md:text-base">
+              <p className="hero-reveal-item hero-reveal-body mx-auto mt-4 max-w-xl text-center text-sm leading-7 text-white/75 sm:mt-5 md:text-base">
                 {t.heroBody}
               </p>
-              <div className="pointer-events-auto mt-7 flex w-full flex-wrap justify-center gap-3 sm:mt-8">
+              <div className="hero-reveal-item hero-reveal-actions pointer-events-auto mt-7 flex w-full flex-wrap justify-center gap-3 sm:mt-8">
                 <Button onClick={() => go("menu")}>{t.viewMenu}</Button>
                 <Button variant="outline" onClick={() => go("directions")}>
                   {t.findUs}
@@ -162,50 +155,22 @@ export default function App() {
               </p>
             </section>
 
-            <RoomApproach
-              imageSrc="/images/entrance.jpg"
-              imageAlt={t.entrance}
-              hostSrc="/images/host-reception.png"
-              hostAlt={t.host}
-              kicker={t.roomKicker}
-              title={t.roomTitle}
-              body={t.roomBody}
+            <PhotoRiver
+              photos={galleryPhotos}
+              kicker={t.galleryKicker}
+              title={t.galleryTitle}
+              body={t.galleryBody}
+              hint={t.galleryHint}
+              closeLabel={t.close}
+              prevLabel={t.galleryPrev}
+              nextLabel={t.galleryNext}
             />
-
-            <section className="relative h-[165vh] md:h-[180vh]">
-              <div className="sticky top-0 grid h-[calc(100dvh-var(--mobile-nav-space))] grid-rows-[minmax(38vh,1fr)_auto] md:h-dvh md:grid-cols-2 md:grid-rows-1">
-                <div className="relative min-h-[38vh] overflow-hidden md:min-h-0">
-                  <ParallaxImage
-                    src="/images/chef-slice.jpg"
-                    alt={t.cooking}
-                    amount={0.16}
-                    scale={1.16}
-                    objectPosition="52% 58%"
-                    axis="x"
-                  />
-                </div>
-                <div className="flex flex-col justify-center px-4 py-6 pt-8 sm:px-10 sm:pt-12 md:px-14 md:py-16 md:pt-24">
-                  <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
-                    {t.craftKicker}
-                  </p>
-                  <h2 className="font-title mt-2 text-3xl sm:text-4xl md:text-5xl">
-                    {t.craftTitle}
-                  </h2>
-                  <p className="mt-5 max-w-md text-sm leading-8 text-white/70 sm:text-base">
-                    {t.craftBody}
-                  </p>
-                  <Button className="mt-8 self-start" onClick={() => go("menu")}>
-                    {t.viewMenu}
-                  </Button>
-                </div>
-              </div>
-            </section>
           </>
         )}
 
         {section === "menu" && (
           <section className="mx-auto grid max-w-6xl gap-8 px-4 py-8 pb-[calc(2rem+var(--mobile-nav-space))] sm:px-5 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-            <div className="relative min-h-[240px] overflow-hidden rounded-[24px] sm:min-h-[320px] sm:rounded-[32px] lg:min-h-[420px]">
+            <div className="relative min-h-[240px] overflow-hidden rounded-2xl sm:min-h-[320px] sm:rounded-[20px] lg:min-h-[420px]">
               <img
                 src="/images/chef-cooking.jpg"
                 alt={t.cooking}
@@ -240,12 +205,12 @@ export default function App() {
                       <button
                         key={item.id}
                         onClick={() => setSelected(item)}
-                        className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-[#10182c] p-3 text-start transition hover:border-[#b18c58]/60 sm:gap-4"
+                        className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-[#10182c] p-3 text-start transition hover:border-[#b18c58]/60 sm:gap-4"
                       >
                         <img
                           src={item.image}
                           alt=""
-                          className="h-14 w-14 shrink-0 rounded-xl object-cover sm:h-16 sm:w-16"
+                          className="h-14 w-14 shrink-0 rounded-lg object-cover sm:h-16 sm:w-16"
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-3">
@@ -268,47 +233,7 @@ export default function App() {
         )}
 
         {section === "directions" && (
-          <section className="mx-auto grid max-w-6xl gap-8 px-4 py-8 pb-[calc(2rem+var(--mobile-nav-space))] sm:px-5 sm:py-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <div>
-              <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
-                {t.directionsKicker}
-              </p>
-              <h2 className="font-title mt-2 text-3xl sm:text-4xl lg:text-5xl">
-                {t.directionsTitle}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-white/70 sm:mt-5">
-                {t.directionsBody}
-              </p>
-              <div className="mt-6 rounded-3xl border border-white/10 bg-[#10182c] p-4 sm:mt-8 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#b18c58]" />
-                  <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-[0.18em] text-white/45">
-                      {t.addressLabel}
-                    </p>
-                    <p className="mt-2 break-words text-base sm:text-lg">
-                      {t.address}
-                    </p>
-                  </div>
-                </div>
-                <Button asChild className="mt-5 w-full sm:w-auto">
-                  <a href={MAP_LINK} target="_blank" rel="noreferrer">
-                    <Navigation className="h-4 w-4" />
-                    {t.openMaps}
-                  </a>
-                </Button>
-              </div>
-            </div>
-            <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[#0c1326] sm:rounded-[32px]">
-              <iframe
-                title="Google Map"
-                src={MAP_EMBED}
-                className="map-dark h-[280px] w-full sm:h-[380px] lg:h-[520px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </section>
+          <DirectionsPage copy={t} mapEmbed={MAP_EMBED} mapQuery={MAP_QUERY} />
         )}
       </main>
 
@@ -383,7 +308,7 @@ export default function App() {
         </div>
       </footer>
 
-      <nav className="fixed bottom-[calc(1rem+var(--safe-bottom))] left-1/2 z-40 flex w-[min(calc(100vw-1.25rem-var(--safe-left)-var(--safe-right)),22rem)] -translate-x-1/2 items-center justify-between gap-0.5 rounded-full bg-white px-1.5 py-1.5 text-[#0c1326] shadow-2xl sm:bottom-[calc(1.25rem+var(--safe-bottom))] sm:w-auto sm:justify-center sm:gap-1 sm:px-2 sm:py-2 md:hidden">
+      <nav className="mobile-glass-nav fixed bottom-[calc(1rem+var(--safe-bottom))] left-1/2 z-40 flex w-[min(calc(100vw-1.25rem-var(--safe-left)-var(--safe-right)),22rem)] -translate-x-1/2 items-center justify-between gap-0.5 rounded-full px-1.5 py-1.5 text-white sm:bottom-[calc(1.25rem+var(--safe-bottom))] sm:w-auto sm:justify-center sm:gap-1 sm:px-2 sm:py-2 md:hidden">
         {(
           [
             ["intro", t.nav.intro],
@@ -395,7 +320,9 @@ export default function App() {
             key={id}
             onClick={() => go(id)}
             className={`min-w-0 flex-1 rounded-full px-2 py-2 text-[11px] leading-tight sm:flex-none sm:px-4 sm:text-sm ${
-              section === id ? "bg-[#0c1326] text-white" : "hover:bg-black/5"
+              section === id
+                ? "bg-[#b18c58] text-[#0c1326]"
+                : "text-white/80 hover:bg-white/10 hover:text-white"
             }`}
           >
             {label}
@@ -403,34 +330,17 @@ export default function App() {
         ))}
       </nav>
 
-      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent closeLabel={t.close}>
-          {selected && (
-            <>
-              <img
-                src={selected.image}
-                alt={selected.name[lang]}
-                className="h-44 w-full rounded-t-3xl object-cover sm:h-64"
-              />
-              <DialogHeader>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#b18c58]">
-                  {selected.price}
-                </p>
-                <DialogTitle>{selected.name[lang]}</DialogTitle>
-                <DialogDescription>{selected.summary[lang]}</DialogDescription>
-              </DialogHeader>
-              <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                <p className="mb-2 text-xs uppercase tracking-[0.18em] text-white/40">
-                  {t.ingredients}
-                </p>
-                <p className="text-sm leading-7 text-white/75">
-                  {selected.detail[lang]}
-                </p>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <MenuDialog
+        item={selected}
+        lang={lang}
+        closeLabel={t.close}
+        ingredientsLabel={t.ingredients}
+        prevLabel={t.menuPrev}
+        nextLabel={t.menuNext}
+        sectionsLabel={t.menuSections}
+        onClose={() => setSelected(null)}
+        onSelect={setSelected}
+      />
       <BreathingCursor />
     </div>
   )

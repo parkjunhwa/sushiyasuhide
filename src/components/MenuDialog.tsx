@@ -1,0 +1,181 @@
+import { useEffect, useRef } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { categories, menuItems, type MenuItem } from "@/data/menu"
+import type { Lang } from "@/i18n"
+
+type MenuDialogProps = {
+  item: MenuItem | null
+  lang: Lang
+  closeLabel: string
+  ingredientsLabel: string
+  prevLabel: string
+  nextLabel: string
+  sectionsLabel: string
+  onClose: () => void
+  onSelect: (item: MenuItem) => void
+}
+
+function wrapIndex(index: number, total: number) {
+  return ((index % total) + total) % total
+}
+
+export function MenuDialog({
+  item,
+  lang,
+  closeLabel,
+  ingredientsLabel,
+  prevLabel,
+  nextLabel,
+  sectionsLabel,
+  onClose,
+  onSelect,
+}: MenuDialogProps) {
+  const touchStartX = useRef<number | null>(null)
+  const index = item ? menuItems.findIndex((entry) => entry.id === item.id) : -1
+  const category = item
+    ? categories.find((entry) => entry.id === item.category)
+    : undefined
+
+  function showAt(nextIndex: number) {
+    onSelect(menuItems[wrapIndex(nextIndex, menuItems.length)])
+  }
+
+  function showSection(sectionId: MenuItem["category"]) {
+    const first = menuItems.find((entry) => entry.category === sectionId)
+    if (first) onSelect(first)
+  }
+
+  function step(delta: number) {
+    if (index < 0) return
+    showAt(index + delta)
+  }
+
+  useEffect(() => {
+    if (!item) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const rtl = document.documentElement.dir === "rtl"
+      if (event.key === "ArrowRight") {
+        event.preventDefault()
+        step(rtl ? -1 : 1)
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault()
+        step(rtl ? 1 : -1)
+      }
+      if (event.key === "ArrowDown") {
+        event.preventDefault()
+        const current = categories.findIndex((entry) => entry.id === item.category)
+        showSection(categories[wrapIndex(current + 1, categories.length)].id)
+      }
+      if (event.key === "ArrowUp") {
+        event.preventDefault()
+        const current = categories.findIndex((entry) => entry.id === item.category)
+        showSection(categories[wrapIndex(current - 1, categories.length)].id)
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [item, index])
+
+  return (
+    <Dialog open={!!item} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent closeLabel={closeLabel}>
+        {item && category && (
+          <div
+            onTouchStart={(event) => {
+              touchStartX.current = event.changedTouches[0]?.clientX ?? null
+            }}
+            onTouchEnd={(event) => {
+              const startX = touchStartX.current
+              const endX = event.changedTouches[0]?.clientX
+              touchStartX.current = null
+              if (startX == null || endX == null) return
+              const delta = endX - startX
+              if (Math.abs(delta) < 40) return
+              const rtl = document.documentElement.dir === "rtl"
+              const goingNext = rtl ? delta > 0 : delta < 0
+              step(goingNext ? 1 : -1)
+            }}
+          >
+            <div className="relative">
+              <img
+                src={item.image}
+                alt={item.name[lang]}
+                className="h-44 w-full rounded-t-2xl object-cover sm:h-64"
+              />
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                className="absolute start-3 top-[58%] -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:start-4"
+                aria-label={prevLabel}
+              >
+                <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                className="absolute end-3 top-[58%] -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:end-4"
+                aria-label={nextLabel}
+              >
+                <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+              </button>
+            </div>
+
+            <div
+              className="flex flex-wrap gap-2 px-5 pt-4 sm:px-6"
+              role="tablist"
+              aria-label={sectionsLabel}
+            >
+              {categories.map((entry) => {
+                const active = entry.id === item.category
+                return (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => showSection(entry.id)}
+                    className={`rounded-full px-3 py-1.5 text-xs tracking-[0.08em] transition ${
+                      active
+                        ? "bg-[#b18c58] text-[#0c1326]"
+                        : "border border-white/15 text-white/75 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    {entry.label[lang]}
+                  </button>
+                )
+              })}
+            </div>
+
+            <DialogHeader>
+              <p className="text-xs uppercase tracking-[0.2em] text-[#b18c58]">
+                {item.price}
+                <span className="ms-3 tracking-[0.16em] text-white/40">
+                  {String(index + 1).padStart(2, "0")} /{" "}
+                  {String(menuItems.length).padStart(2, "0")}
+                </span>
+              </p>
+              <DialogTitle>{item.name[lang]}</DialogTitle>
+              <DialogDescription>{item.summary[lang]}</DialogDescription>
+            </DialogHeader>
+            <div className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
+              <p className="mb-2 text-xs uppercase tracking-[0.18em] text-white/40">
+                {ingredientsLabel}
+              </p>
+              <p className="text-sm leading-7 text-white/75">{item.detail[lang]}</p>
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
