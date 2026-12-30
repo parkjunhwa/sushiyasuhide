@@ -54,7 +54,7 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
-  --mobile-nav-space: calc(5.75rem + var(--safe-bottom));
+  --mobile-nav-space: calc(8.75rem + var(--safe-bottom));
 }
 
 @media (min-width: 768px) {

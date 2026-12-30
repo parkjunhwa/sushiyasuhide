@@ -254,7 +254,7 @@ export default function App() {
         </div>
       </footer>
 
-      <nav className="mobile-glass-nav fixed bottom-[calc(1rem+var(--safe-bottom))] left-[max(1rem,var(--safe-left))] right-[max(1rem,var(--safe-right))] z-40 grid grid-cols-3 gap-0.5 rounded-full px-1.5 py-1.5 text-white md:hidden">
+      <nav className="mobile-glass-nav fixed bottom-[calc(4rem+var(--safe-bottom))] left-[max(1rem,var(--safe-left))] right-[max(1rem,var(--safe-right))] z-40 grid grid-cols-3 gap-0.5 rounded-full px-1.5 py-1.5 text-white md:hidden">
         {(
           [
             ["intro", t.nav.intro],
