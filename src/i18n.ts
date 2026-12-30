@@ -54,6 +54,18 @@ export const copy = {
     menuKicker: "The Menu",
     menuTitle: "Our Menu",
     menuHint: "Select a dish to read the full description.",
+    menuLeadTitle: "Seasonal plates from the counter",
+    menuLead:
+      "A short list of starters, sushi, dinner plates, and drinks. Open any dish for the full description.",
+    featuredKicker: "Chef selection",
+    featuredCta: "View this course",
+    reserveKicker: "Reservations",
+    reserveTitle: "Reserve by email or phone",
+    reserveBody:
+      "We take reservations by email and phone. Write or call with your date, time, party size, and any allergies.",
+    reserveEmailLabel: "Email",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "Call to reserve",
     houseKicker: "Our House",
     houseTitle: "A new table in America",
     houseBody:
@@ -126,6 +138,18 @@ export const copy = {
     menuKicker: "お品書き",
     menuTitle: "メニュー",
     menuHint: "料理を選ぶと詳しい説明が開きます。",
+    menuLeadTitle: "カウンターから届く旬の皿",
+    menuLead:
+      "先付、寿司、食事、飲物を短くまとめました。料理を開くと詳しい説明が読めます。",
+    featuredKicker: "職人のおすすめ",
+    featuredCta: "このコースを見る",
+    reserveKicker: "ご予約",
+    reserveTitle: "メールまたはお電話で",
+    reserveBody:
+      "ご予約はメールとお電話で承ります。日付、時間、人数、アレルギーをお知らせください。",
+    reserveEmailLabel: "メール",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "電話で予約する",
     houseKicker: "店について",
     houseTitle: "アメリカに生まれる新しい店",
     houseBody:
@@ -198,6 +222,18 @@ export const copy = {
     menuKicker: "메뉴 안내",
     menuTitle: "메뉴",
     menuHint: "메뉴를 누르면 자세한 설명이 열립니다.",
+    menuLeadTitle: "카운터에서 내는 제철 요리",
+    menuLead:
+      "전채, 스시, 식사, 음료를 짧게 모았습니다. 메뉴를 누르면 자세한 설명이 열립니다.",
+    featuredKicker: "셰프 추천",
+    featuredCta: "이 코스 보기",
+    reserveKicker: "예약",
+    reserveTitle: "이메일 또는 전화로 예약",
+    reserveBody:
+      "예약은 이메일과 전화로 받습니다. 날짜, 시간, 인원, 알레르기를 알려 주세요.",
+    reserveEmailLabel: "이메일",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "전화로 예약하기",
     houseKicker: "이 가게",
     houseTitle: "미국에서 여는 새로운 자리",
     houseBody:
@@ -270,6 +306,16 @@ export const copy = {
     menuKicker: "菜单",
     menuTitle: "本店菜单",
     menuHint: "点选菜品即可阅读完整说明。",
+    menuLeadTitle: "来自料理台的时令菜",
+    menuLead: "前菜、寿司、主餐与饮品。点开任意菜品即可阅读完整说明。",
+    featuredKicker: "主厨推荐",
+    featuredCta: "查看此套餐",
+    reserveKicker: "预约",
+    reserveTitle: "通过邮件或电话预约",
+    reserveBody: "我们通过邮件和电话接受预约。请告知日期、时间、人数以及过敏信息。",
+    reserveEmailLabel: "邮箱",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "电话预约",
     houseKicker: "本店",
     houseTitle: "落户美国的新店",
     houseBody:
@@ -341,6 +387,18 @@ export const copy = {
     menuKicker: "La carta",
     menuTitle: "Nuestra carta",
     menuHint: "Elija un plato para leer la descripción completa.",
+    menuLeadTitle: "Platos de temporada desde la barra",
+    menuLead:
+      "Una carta breve de entrantes, sushi, cenas y bebidas. Abra cualquier plato para leer la descripción completa.",
+    featuredKicker: "Selección del chef",
+    featuredCta: "Ver este menú",
+    reserveKicker: "Reservas",
+    reserveTitle: "Reserve por correo o teléfono",
+    reserveBody:
+      "Aceptamos reservas por correo y teléfono. Indique fecha, hora, número de personas y alergias.",
+    reserveEmailLabel: "Correo",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "Llamar para reservar",
     houseKicker: "La casa",
     houseTitle: "Una nueva mesa en América",
     houseBody:
@@ -413,6 +471,18 @@ export const copy = {
     menuKicker: "La carte",
     menuTitle: "Notre carte",
     menuHint: "Choisissez un plat pour lire la description complète.",
+    menuLeadTitle: "Assiettes de saison au comptoir",
+    menuLead:
+      "Une carte courte d’entrées, de sushi, de dîners et de boissons. Ouvrez un plat pour lire la description complète.",
+    featuredKicker: "Sélection du chef",
+    featuredCta: "Voir ce menu",
+    reserveKicker: "Réservations",
+    reserveTitle: "Réservez par e-mail ou téléphone",
+    reserveBody:
+      "Nous prenons les réservations par e-mail et téléphone. Indiquez la date, l’heure, le nombre de convives et les allergies.",
+    reserveEmailLabel: "E-mail",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "Appeler pour réserver",
     houseKicker: "La maison",
     houseTitle: "Une nouvelle table en Amérique",
     houseBody:
@@ -485,6 +555,18 @@ export const copy = {
     menuKicker: "Die Karte",
     menuTitle: "Unsere Karte",
     menuHint: "Wählen Sie ein Gericht, um die ausführliche Beschreibung zu lesen.",
+    menuLeadTitle: "Saisonale Teller von der Theke",
+    menuLead:
+      "Eine kurze Karte mit Vorspeisen, Sushi, Abendessen und Getränken. Öffnen Sie ein Gericht für die ausführliche Beschreibung.",
+    featuredKicker: "Auswahl des Küchenchefs",
+    featuredCta: "Dieses Menü ansehen",
+    reserveKicker: "Reservierungen",
+    reserveTitle: "Reservieren per E-Mail oder Telefon",
+    reserveBody:
+      "Wir nehmen Reservierungen per E-Mail und Telefon entgegen. Nennen Sie Datum, Uhrzeit, Personenzahl und Allergien.",
+    reserveEmailLabel: "E-Mail",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "Anrufen zum Reservieren",
     houseKicker: "Das Haus",
     houseTitle: "Ein neuer Tisch in Amerika",
     houseBody:
@@ -557,6 +639,18 @@ export const copy = {
     menuKicker: "O cardápio",
     menuTitle: "Nosso cardápio",
     menuHint: "Selecione um prato para ler a descrição completa.",
+    menuLeadTitle: "Pratos da estação no balcão",
+    menuLead:
+      "Uma carta breve de entradas, sushi, jantares e bebidas. Abra qualquer prato para ler a descrição completa.",
+    featuredKicker: "Seleção do chef",
+    featuredCta: "Ver este menu",
+    reserveKicker: "Reservas",
+    reserveTitle: "Reserve por e-mail ou telefone",
+    reserveBody:
+      "Aceitamos reservas por e-mail e telefone. Informe data, horário, número de pessoas e alergias.",
+    reserveEmailLabel: "E-mail",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "Ligar para reservar",
     houseKicker: "A casa",
     houseTitle: "Uma nova mesa na América",
     houseBody:
@@ -629,6 +723,18 @@ export const copy = {
     menuKicker: "La carta",
     menuTitle: "Il nostro menu",
     menuHint: "Seleziona un piatto per leggere la descrizione completa.",
+    menuLeadTitle: "Piatti di stagione dal bancone",
+    menuLead:
+      "Una carta breve di antipasti, sushi, cene e bevande. Apri un piatto per leggere la descrizione completa.",
+    featuredKicker: "Selezione dello chef",
+    featuredCta: "Vedi questo percorso",
+    reserveKicker: "Prenotazioni",
+    reserveTitle: "Prenota via email o telefono",
+    reserveBody:
+      "Accettiamo prenotazioni via email e telefono. Indica data, ora, numero di ospiti e allergie.",
+    reserveEmailLabel: "Email",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "Chiama per prenotare",
     houseKicker: "La casa",
     houseTitle: "Un nuovo tavolo in America",
     houseBody:
@@ -701,6 +807,18 @@ export const copy = {
     menuKicker: "Thực đơn",
     menuTitle: "Thực đơn nhà hàng",
     menuHint: "Chọn một món để đọc mô tả đầy đủ.",
+    menuLeadTitle: "Món theo mùa từ quầy bếp",
+    menuLead:
+      "Thực đơn ngắn gồm khai vị, sushi, bữa tối và đồ uống. Mở từng món để đọc mô tả đầy đủ.",
+    featuredKicker: "Bếp trưởng chọn",
+    featuredCta: "Xem phần này",
+    reserveKicker: "Đặt bàn",
+    reserveTitle: "Đặt bàn qua email hoặc điện thoại",
+    reserveBody:
+      "Chúng tôi nhận đặt bàn qua email và điện thoại. Hãy cho biết ngày, giờ, số khách và dị ứng thực phẩm.",
+    reserveEmailLabel: "Email",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "Gọi để đặt bàn",
     houseKicker: "Nhà hàng",
     houseTitle: "Một bàn mới tại Mỹ",
     houseBody:
@@ -773,6 +891,18 @@ export const copy = {
     menuKicker: "القائمة",
     menuTitle: "قائمتنا",
     menuHint: "اختر طبقاً لقراءة الوصف الكامل.",
+    menuLeadTitle: "أطباق موسمية من المنضدة",
+    menuLead:
+      "قائمة قصيرة من المقبلات والسوشي والعشاء والمشروبات. افتح أي طبق لقراءة الوصف الكامل.",
+    featuredKicker: "اختيار الشيف",
+    featuredCta: "عرض هذه الوجبة",
+    reserveKicker: "الحجوزات",
+    reserveTitle: "احجز عبر البريد أو الهاتف",
+    reserveBody:
+      "نستقبل الحجوزات عبر البريد الإلكتروني والهاتف. أخبرنا بالتاريخ والوقت وعدد الضيوف وأي حساسية.",
+    reserveEmailLabel: "البريد",
+    reserveEmail: "reservations@sushiyasuhide.com",
+    callNow: "اتصل للحجز",
     houseKicker: "المطعم",
     houseTitle: "مائدة جديدة في أمريكا",
     houseBody:

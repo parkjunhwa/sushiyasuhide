@@ -83,7 +83,7 @@ export const menuItems: MenuItem[] = [
     id: "miso",
     category: "starters",
     price: "$6",
-    image: "/images/menu-miso.jpg",
+    image: "/images/gallery/gallery-07-miso.jpg",
     name: {
       en: "Miso Soup",
       ja: "味噌汁",
@@ -173,7 +173,7 @@ export const menuItems: MenuItem[] = [
     id: "nigiri",
     category: "sushi",
     price: "$28",
-    image: "/images/menu-nigiri.jpg",
+    image: "/images/gallery/gallery-03-nigiri.jpg",
     name: {
       en: "Chef Nigiri Set",
       ja: "おまかせ握り",
@@ -218,7 +218,7 @@ export const menuItems: MenuItem[] = [
     id: "chirashi",
     category: "sushi",
     price: "$32",
-    image: "/images/menu-chirashi.jpg",
+    image: "/images/gallery/gallery-04-chirashi.jpg",
     name: {
       en: "Chirashi Bowl",
       ja: "ちらし寿司",
@@ -263,7 +263,7 @@ export const menuItems: MenuItem[] = [
     id: "sashimi",
     category: "dinner",
     price: "$26",
-    image: "/images/chef-cooking.jpg",
+    image: "/images/gallery/gallery-08-sashimi.jpg",
     name: {
       en: "Sashimi Plate",
       ja: "刺身盛り",
@@ -353,7 +353,7 @@ export const menuItems: MenuItem[] = [
     id: "sake",
     category: "drinks",
     price: "$14",
-    image: "/images/menu-sake.jpg",
+    image: "/images/gallery/gallery-05-sake.jpg",
     name: {
       en: "Junmai Sake",
       ja: "純米酒",
@@ -398,7 +398,7 @@ export const menuItems: MenuItem[] = [
     id: "tea",
     category: "drinks",
     price: "$5",
-    image: "/images/menu-sake.jpg",
+    image: "/images/gallery/gallery-11-tea.jpg",
     name: {
       en: "Hojicha",
       ja: "ほうじ茶",

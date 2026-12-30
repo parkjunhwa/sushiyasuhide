@@ -38,6 +38,7 @@ export function MenuDialog({
   onSelect,
 }: MenuDialogProps) {
   const touchStartX = useRef<number | null>(null)
+  const detailsRef = useRef<HTMLDivElement>(null)
   const index = item ? menuItems.findIndex((entry) => entry.id === item.id) : -1
   const category = item
     ? categories.find((entry) => entry.id === item.category)
@@ -86,11 +87,19 @@ export function MenuDialog({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [item, index])
 
+  useEffect(() => {
+    detailsRef.current?.scrollTo({ top: 0 })
+  }, [item?.id])
+
   return (
     <Dialog open={!!item} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent closeLabel={closeLabel}>
+      <DialogContent
+        closeLabel={closeLabel}
+        className="flex flex-col gap-0 overflow-hidden"
+      >
         {item && category && (
           <div
+            className="flex min-h-0 flex-1 flex-col"
             onTouchStart={(event) => {
               touchStartX.current = event.changedTouches[0]?.clientX ?? null
             }}
@@ -106,16 +115,16 @@ export function MenuDialog({
               step(goingNext ? 1 : -1)
             }}
           >
-            <div className="relative">
+            <div className="relative shrink-0">
               <img
                 src={item.image}
                 alt={item.name[lang]}
-                className="h-44 w-full rounded-t-2xl object-cover sm:h-64"
+                className="h-[min(11rem,28dvh)] w-full rounded-t-[0.5rem] object-cover sm:h-[min(16rem,34dvh)]"
               />
               <button
                 type="button"
                 onClick={() => step(-1)}
-                className="absolute start-3 top-[58%] -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:start-4"
+                className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:start-4"
                 aria-label={prevLabel}
               >
                 <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
@@ -123,7 +132,7 @@ export function MenuDialog({
               <button
                 type="button"
                 onClick={() => step(1)}
-                className="absolute end-3 top-[58%] -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:end-4"
+                className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:end-4"
                 aria-label={nextLabel}
               >
                 <ChevronRight className="h-5 w-5 rtl:rotate-180" />
@@ -131,47 +140,52 @@ export function MenuDialog({
             </div>
 
             <div
-              className="flex flex-wrap gap-2 px-5 pt-4 sm:px-6"
-              role="tablist"
-              aria-label={sectionsLabel}
+              ref={detailsRef}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
             >
-              {categories.map((entry) => {
-                const active = entry.id === item.category
-                return (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => showSection(entry.id)}
-                    className={`rounded-full px-3 py-1.5 text-xs tracking-[0.08em] transition ${
-                      active
-                        ? "bg-[#b18c58] text-[#0c1326]"
-                        : "border border-white/15 text-white/75 hover:bg-white/10 hover:text-white"
-                    }`}
-                  >
-                    {entry.label[lang]}
-                  </button>
-                )
-              })}
-            </div>
+              <div
+                className="flex flex-wrap gap-2 px-5 pt-4 sm:px-6"
+                role="tablist"
+                aria-label={sectionsLabel}
+              >
+                {categories.map((entry) => {
+                  const active = entry.id === item.category
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => showSection(entry.id)}
+                      className={`rounded-full px-3 py-1.5 text-xs tracking-[0.08em] transition ${
+                        active
+                          ? "bg-[#b18c58] text-[#0c1326]"
+                          : "border border-white/15 text-white/75 hover:bg-white/10 hover:text-white"
+                      }`}
+                    >
+                      {entry.label[lang]}
+                    </button>
+                  )
+                })}
+              </div>
 
-            <DialogHeader>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#b18c58]">
-                {item.price}
-                <span className="ms-3 tracking-[0.16em] text-white/40">
-                  {String(index + 1).padStart(2, "0")} /{" "}
-                  {String(menuItems.length).padStart(2, "0")}
-                </span>
-              </p>
-              <DialogTitle>{item.name[lang]}</DialogTitle>
-              <DialogDescription>{item.summary[lang]}</DialogDescription>
-            </DialogHeader>
-            <div className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
-              <p className="mb-2 text-xs uppercase tracking-[0.18em] text-white/40">
-                {ingredientsLabel}
-              </p>
-              <p className="text-sm leading-7 text-white/75">{item.detail[lang]}</p>
+              <DialogHeader>
+                <p className="text-xs uppercase tracking-[0.2em] text-[#b18c58]">
+                  {item.price}
+                  <span className="ms-3 tracking-[0.16em] text-white/40">
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(menuItems.length).padStart(2, "0")}
+                  </span>
+                </p>
+                <DialogTitle>{item.name[lang]}</DialogTitle>
+                <DialogDescription>{item.summary[lang]}</DialogDescription>
+              </DialogHeader>
+              <div className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
+                <p className="mb-2 text-xs uppercase tracking-[0.18em] text-white/40">
+                  {ingredientsLabel}
+                </p>
+                <p className="text-sm leading-7 text-white/75">{item.detail[lang]}</p>
+              </div>
             </div>
           </div>
         )}

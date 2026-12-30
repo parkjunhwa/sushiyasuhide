@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Copy, MapPin, Navigation, Share2 } from "lucide-react"
+import { ReserveSection } from "@/components/ReserveSection"
 import { ScrollCue } from "@/components/ScrollCue"
 import { Button } from "@/components/ui/button"
 
@@ -15,6 +16,16 @@ type DirectionsCopy = {
   shareLocation: string
   copyAddress: string
   copied: string
+  reserveKicker: string
+  reserveTitle: string
+  reserveBody: string
+  reserveEmailLabel: string
+  reserveEmail: string
+  callNow: string
+  footer: {
+    phoneLabel: string
+    phone: string
+  }
 }
 
 type DirectionsPageProps = {
@@ -111,7 +122,7 @@ export function DirectionsPage({ copy, mapEmbed, mapQuery }: DirectionsPageProps
         <ScrollCue delayMs={700} />
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 pb-[calc(3rem+var(--mobile-nav-space))] sm:px-5 sm:py-16">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-5 sm:py-16">
         <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
           {copy.directionsKicker}
         </p>
@@ -161,6 +172,17 @@ export function DirectionsPage({ copy, mapEmbed, mapQuery }: DirectionsPageProps
           </div>
         </div>
       </section>
+
+      <ReserveSection
+        kicker={copy.reserveKicker}
+        title={copy.reserveTitle}
+        body={copy.reserveBody}
+        emailLabel={copy.reserveEmailLabel}
+        email={copy.reserveEmail}
+        phoneLabel={copy.footer.phoneLabel}
+        phone={copy.footer.phone}
+        callNow={copy.callNow}
+      />
     </>
   )
 }

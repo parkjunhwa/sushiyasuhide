@@ -10,6 +10,7 @@ import { ApproachHero } from "@/components/ApproachHero"
 import { BreathingCursor } from "@/components/BreathingCursor"
 import { DirectionsPage } from "@/components/DirectionsPage"
 import { MenuDialog } from "@/components/MenuDialog"
+import { MenuPage } from "@/components/MenuPage"
 import { MusicToggle } from "@/components/MusicToggle"
 import { PhotoRiver } from "@/components/PhotoRiver"
 import { Button } from "@/components/ui/button"
@@ -169,67 +170,12 @@ export default function App() {
         )}
 
         {section === "menu" && (
-          <section className="mx-auto grid max-w-6xl gap-8 px-4 py-8 pb-[calc(2rem+var(--mobile-nav-space))] sm:px-5 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-            <div className="relative min-h-[240px] overflow-hidden rounded-2xl sm:min-h-[320px] sm:rounded-[20px] lg:min-h-[420px]">
-              <img
-                src="/images/chef-cooking.jpg"
-                alt={t.cooking}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-[#0c1326]/45" />
-              <div className="relative flex h-full flex-col justify-end p-5 sm:p-8">
-                <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
-                  {t.menuKicker}
-                </p>
-                <h2 className="font-title mt-2 text-3xl sm:text-4xl lg:text-5xl">
-                  {t.menuTitle}
-                </h2>
-                <p className="mt-3 max-w-sm text-sm text-white/75 sm:mt-4">
-                  {t.menuHint}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-8 sm:space-y-10">
-              {grouped.map((group) => (
-                <div key={group.id}>
-                  <h3
-                    className={`mb-3 text-2xl text-[#f3d7a1] sm:mb-4 sm:text-3xl ${
-                      lang === "ja" || lang === "zh" ? "font-kanji" : "font-script"
-                    }`}
-                  >
-                    {group.label[lang]}
-                  </h3>
-                  <div className="space-y-3">
-                    {group.items.map((item) => (
-                      <button
-                        key={item.id}
-                        onClick={() => setSelected(item)}
-                        className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-[#10182c] p-3 text-start transition hover:border-[#b18c58]/60 sm:gap-4"
-                      >
-                        <img
-                          src={item.image}
-                          alt=""
-                          className="h-14 w-14 shrink-0 rounded-lg object-cover sm:h-16 sm:w-16"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-start justify-between gap-3">
-                            <p className="font-medium">{item.name[lang]}</p>
-                            <p className="shrink-0 text-sm text-white/80">
-                              {item.price}
-                            </p>
-                          </div>
-                          <p className="mt-1 truncate text-sm text-white/55">
-                            {item.summary[lang]}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+          <MenuPage
+            lang={lang}
+            t={t}
+            grouped={grouped}
+            onSelect={setSelected}
+          />
         )}
 
         {section === "directions" && (

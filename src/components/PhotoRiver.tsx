@@ -273,7 +273,7 @@ export function PhotoRiver({
               <figure
                 key={photo.src}
                 data-river-card
-                className="photo-river-card relative h-[46vh] w-[min(72vw,340px)] shrink-0 overflow-hidden rounded-2xl will-change-transform sm:h-[52vh] sm:w-[min(42vw,420px)] sm:rounded-[18px] md:h-[58vh] md:w-[min(34vw,460px)]"
+                className="photo-river-card relative h-[46vh] w-[min(72vw,340px)] shrink-0 overflow-hidden rounded-[0.5rem] will-change-transform sm:h-[52vh] sm:w-[min(42vw,420px)] md:h-[58vh] md:w-[min(34vw,460px)]"
               >
                 <button
                   type="button"
@@ -327,7 +327,7 @@ export function PhotoRiver({
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className="max-h-[76vh] w-full rounded-xl object-contain"
+                  className="max-h-[min(76dvh,calc(100dvh-8rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space)))] w-full rounded-[0.5rem] object-contain"
                 />
                 <button
                   type="button"
