@@ -133,7 +133,7 @@ export function DirectionsPage({ copy, mapEmbed, mapQuery }: DirectionsPageProps
           {copy.directionsBody}
         </p>
 
-        <div className="mt-8 rounded-2xl border border-white/10 bg-[#10182c] p-4 sm:p-6">
+        <div className="mt-8 rounded-[0.5rem] bg-[#070b16] p-4 shadow-[0_4px_10px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.07)] sm:p-6">
           <div className="flex items-start gap-3">
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#b18c58]" />
             <div className="min-w-0">
