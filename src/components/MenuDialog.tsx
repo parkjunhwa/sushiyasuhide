@@ -170,9 +170,11 @@ export function MenuDialog({
               </div>
 
               <DialogHeader>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#b18c58]">
-                  {item.price}
-                  <span className="ms-3 tracking-[0.16em] text-white/40">
+                <p className="flex items-baseline gap-3">
+                  <span className="text-[1.4em] leading-tight text-[#f3d7a1]">
+                    {item.price}
+                  </span>
+                  <span className="text-xs tracking-[0.16em] text-white/40">
                     {String(index + 1).padStart(2, "0")} /{" "}
                     {String(menuItems.length).padStart(2, "0")}
                   </span>

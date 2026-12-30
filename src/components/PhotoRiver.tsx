@@ -327,7 +327,7 @@ export function PhotoRiver({
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className="h-[min(72dvh,calc(100dvh-8rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space)))] w-full object-cover"
+                  className="h-[min(82dvh,calc(100dvh-1.25rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space)))] w-full object-cover"
                 />
                 <button
                   type="button"
@@ -345,10 +345,12 @@ export function PhotoRiver({
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
+                <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 text-center text-xs tracking-[0.16em] text-white/90 sm:bottom-4">
+                  <span className="rounded-full bg-black/30 px-3 py-1.5 backdrop-blur-[2px]">
+                    {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
+                  </span>
+                </p>
               </div>
-              <p className="px-5 pb-5 text-center text-xs tracking-[0.16em] text-white/55 sm:px-6">
-                {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
-              </p>
             </>
           )}
         </DialogContent>

@@ -19,10 +19,12 @@ type MenuPageProps = {
   onSelect: (item: MenuItem) => void
 }
 
-const FEATURED_ID = "omakase"
+const FEATURED_IDS = ["omakase", "omakase-premium"] as const
 
 export function MenuPage({ lang, t, grouped, onSelect }: MenuPageProps) {
-  const featured = menuItems.find((item) => item.id === FEATURED_ID)
+  const featured = FEATURED_IDS.map((id) =>
+    menuItems.find((item) => item.id === id)
+  ).filter((item): item is MenuItem => Boolean(item))
 
   return (
     <div>
@@ -88,45 +90,59 @@ export function MenuPage({ lang, t, grouped, onSelect }: MenuPageProps) {
                       <p className="mt-1 line-clamp-2 text-sm leading-6 text-white/55">
                         {item.summary[lang]}
                       </p>
-                      <p className="mt-2 text-sm text-[#f3d7a1]">{item.price}</p>
+                      <p className="mt-2 text-[1.4em] leading-tight text-[#f3d7a1]">
+                        {item.price}
+                      </p>
                     </div>
                   </button>
                 ))}
               </div>
             </section>
 
-            {index === 1 && featured && (
-              <section className="mt-16 overflow-hidden rounded-[0.5rem] bg-[#10182c] sm:mt-20 lg:grid lg:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => onSelect(featured)}
-                  className="block min-h-[240px] w-full sm:min-h-[320px]"
+            {index === 1 &&
+              featured.map((item, featuredIndex) => (
+                <section
+                  key={item.id}
+                  className="mt-16 overflow-hidden rounded-[0.5rem] bg-[#10182c] sm:mt-20 lg:grid lg:grid-cols-2"
                 >
-                  <img
-                    src={featured.image}
-                    alt={featured.name[lang]}
-                    className="h-full min-h-[240px] w-full object-cover sm:min-h-[320px]"
-                  />
-                </button>
-                <div className="flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10">
-                  <p className="text-xs uppercase tracking-[0.22em] text-[#b18c58]">
-                    {t.featuredKicker}
-                  </p>
-                  <h3 className="font-title mt-3 text-3xl sm:text-4xl">
-                    {featured.name[lang]}
-                  </h3>
-                  <p className="mt-4 text-sm leading-7 text-white/70">
-                    {featured.detail[lang]}
-                  </p>
-                  <p className="mt-5 text-lg text-[#f3d7a1]">{featured.price}</p>
-                  <div className="mt-6">
-                    <Button onClick={() => onSelect(featured)}>
-                      {t.featuredCta}
-                    </Button>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(item)}
+                    className={`block h-[240px] w-full overflow-hidden sm:h-[320px] lg:h-[420px] ${
+                      featuredIndex === 1 ? "lg:order-2" : ""
+                    }`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name[lang]}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                  <div
+                    className={`flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 ${
+                      featuredIndex === 1 ? "lg:order-1" : ""
+                    }`}
+                  >
+                    <p className="text-xs uppercase tracking-[0.22em] text-[#b18c58]">
+                      {t.featuredKicker}
+                    </p>
+                    <h3 className="font-title mt-3 text-3xl sm:text-4xl">
+                      {item.name[lang]}
+                    </h3>
+                    <p className="mt-4 text-sm leading-7 text-white/70">
+                      {item.detail[lang]}
+                    </p>
+                    <p className="mt-5 text-[1.4em] leading-tight text-[#f3d7a1]">
+                      {item.price}
+                    </p>
+                    <div className="mt-6">
+                      <Button onClick={() => onSelect(item)}>
+                        {t.featuredCta}
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </section>
-            )}
+                </section>
+              ))}
           </div>
         ))}
       </div>
