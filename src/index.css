@@ -54,12 +54,37 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
-  --mobile-nav-space: calc(7.5rem + var(--safe-bottom));
+  --mobile-nav-space: calc(5.25rem + var(--safe-bottom));
 }
 
 @media (min-width: 768px) {
   :root {
     --mobile-nav-space: 0px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.2rem;
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.55rem;
+    --text-base: 1.125rem;
+    --text-base--line-height: 1.7rem;
+    --text-lg: 1.25rem;
+    --text-lg--line-height: 1.8rem;
+    --text-xl: 1.375rem;
+    --text-xl--line-height: 1.85rem;
+    --text-2xl: 1.625rem;
+    --text-2xl--line-height: 2.1rem;
+    --text-3xl: 2.0625rem;
+    --text-3xl--line-height: 2.4rem;
+    --text-4xl: 2.5rem;
+    --text-4xl--line-height: 2.8rem;
+  }
+
+  body {
+    font-size: 1.0625rem;
   }
 }
 
@@ -210,6 +235,12 @@ body {
   font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-transform: lowercase;
+}
+
+@media (max-width: 767px) {
+  .hero-scroll-cue span {
+    font-size: 0.78rem;
+  }
 }
 
 .hero-scroll-cue-icon {

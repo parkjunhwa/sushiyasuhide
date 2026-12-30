@@ -254,7 +254,7 @@ export default function App() {
         </div>
       </footer>
 
-      <nav className="mobile-glass-nav fixed bottom-[calc(2.75rem+var(--safe-bottom))] left-1/2 z-40 flex w-[min(calc(100vw-1.25rem-var(--safe-left)-var(--safe-right)),22rem)] -translate-x-1/2 items-center justify-between gap-0.5 rounded-full px-1.5 py-1.5 text-white sm:bottom-[calc(3rem+var(--safe-bottom))] sm:w-auto sm:justify-center sm:gap-1 sm:px-2 sm:py-2 md:hidden">
+      <nav className="mobile-glass-nav fixed bottom-[calc(0.5rem+var(--safe-bottom))] left-[max(1rem,var(--safe-left))] right-[max(1rem,var(--safe-right))] z-40 grid grid-cols-3 gap-0.5 rounded-full px-1.5 py-1.5 text-white md:hidden">
         {(
           [
             ["intro", t.nav.intro],
@@ -265,7 +265,7 @@ export default function App() {
           <button
             key={id}
             onClick={() => go(id)}
-            className={`min-w-0 flex-1 rounded-full px-2 py-2 text-[11px] leading-tight sm:flex-none sm:px-4 sm:text-sm ${
+            className={`min-w-0 rounded-full px-1 py-2 text-center text-[13px] leading-tight ${
               section === id
                 ? "bg-[#b18c58] text-[#0c1326]"
                 : "text-white/80 hover:bg-white/10 hover:text-white"
