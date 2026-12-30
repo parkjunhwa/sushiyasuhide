@@ -355,13 +355,16 @@ html[lang="ar"] .font-kanji {
 }
 
 .mobile-glass-nav {
-  background: rgba(12, 19, 38, 0.42);
-  border: 1px solid rgba(243, 215, 161, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05)),
+    rgba(12, 19, 38, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    0 12px 36px rgba(4, 8, 18, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(18px) saturate(1.25);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    0 12px 36px rgba(4, 8, 18, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(28px) saturate(1.55);
+  -webkit-backdrop-filter: blur(28px) saturate(1.55);
 }
 
 .breathing-cursor {

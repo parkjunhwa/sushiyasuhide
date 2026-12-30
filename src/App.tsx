@@ -58,7 +58,8 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-clip bg-[#0c1326] text-white">
+    <>
+      <div className="flex min-h-dvh flex-col overflow-x-clip bg-[#0c1326] text-white">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0c1326]/90 pt-[var(--safe-top)] backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 py-3 pl-[max(1rem,var(--safe-left))] pr-[max(1rem,var(--safe-right))] sm:py-4 sm:pl-[max(1.25rem,var(--safe-left))] sm:pr-[max(1.25rem,var(--safe-right))]">
           <button onClick={() => go("intro")} className="min-w-0 shrink">
@@ -183,7 +184,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-white/10 bg-[#0a1020] pb-[calc(8rem+var(--safe-bottom))] pt-10 sm:pb-[calc(9rem+var(--safe-bottom))] sm:pt-12 md:pb-[max(3rem,var(--safe-bottom))]">
+      <footer className="border-t border-white/10 bg-[#0a1020] pb-[calc(8.15rem+var(--safe-bottom))] pt-10 sm:pt-12 md:pb-[max(2rem,var(--safe-bottom))]">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-5 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_0.9fr]">
           <div>
             <img
@@ -253,6 +254,7 @@ export default function App() {
           {t.footer.copyright}
         </div>
       </footer>
+    </div>
 
       <nav className="mobile-glass-nav fixed bottom-[calc(4rem+var(--safe-bottom))] left-[max(1rem,var(--safe-left))] right-[max(1rem,var(--safe-right))] z-40 grid grid-cols-3 gap-0.5 rounded-full px-1.5 py-1.5 text-white md:hidden">
         {(
@@ -265,7 +267,7 @@ export default function App() {
           <button
             key={id}
             onClick={() => go(id)}
-            className={`min-w-0 rounded-full px-1 py-2 text-center text-[13px] leading-tight ${
+            className={`min-w-0 rounded-full px-1 py-2 text-center text-[13px] font-bold uppercase leading-tight tracking-[0.04em] ${
               section === id
                 ? "bg-[#b18c58] text-[#0c1326]"
                 : "text-white/80 hover:bg-white/10 hover:text-white"
@@ -288,6 +290,6 @@ export default function App() {
         onSelect={setSelected}
       />
       <BreathingCursor />
-    </div>
+    </>
   )
 }
