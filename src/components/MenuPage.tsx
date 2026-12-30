@@ -1,3 +1,4 @@
+import { MenuSideDecor } from "@/components/MenuSideDecor"
 import { ParallaxImage } from "@/components/ParallaxImage"
 import { Button } from "@/components/ui/button"
 import { ReserveSection } from "@/components/ReserveSection"
@@ -28,41 +29,66 @@ export function MenuPage({ lang, t, grouped, onSelect }: MenuPageProps) {
 
   return (
     <div>
-      <section className="relative isolate min-h-[52svh] overflow-hidden sm:min-h-[62svh]">
-        <ParallaxImage
-          src="/images/chef-cooking.jpg"
-          alt={t.cooking}
-          amount={0.28}
-          scale={1.22}
-        />
-        <div className="absolute inset-0 bg-[#0c1326]/55" />
-        <div className="relative mx-auto flex min-h-[52svh] max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:min-h-[62svh] sm:px-5">
-          <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
+      {featured.map((item, featuredIndex) => (
+        <section
+          key={item.id}
+          className={`relative isolate overflow-hidden ${
+            featuredIndex === 0
+              ? "min-h-[100svh]"
+              : "min-h-[72svh] sm:min-h-[80svh]"
+          }`}
+        >
+          <ParallaxImage
+            src={item.image}
+            alt={item.name[lang]}
+            amount={0.22}
+            scale={1.18}
+          />
+          <div className="absolute inset-0 bg-[#050914]/32" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050914]/88 via-[#050914]/58 to-[#050914]/28" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050914]/78 via-transparent to-[#050914]/42" />
+          <div
+            className={`relative mx-auto flex max-w-6xl flex-col justify-end px-4 pb-[calc(var(--mobile-nav-space)+1.25rem)] pt-[calc(6.75rem+var(--safe-top))] sm:px-5 md:pb-20 ${
+              featuredIndex === 0
+                ? "min-h-[100svh]"
+                : "min-h-[72svh] sm:min-h-[80svh]"
+            }`}
+          >
+            <p className="text-xs uppercase tracking-[0.22em] text-[#b18c58]">
+              {t.featuredKicker}
+            </p>
+            <h2 className="font-title mt-3 max-w-xl text-4xl sm:text-5xl md:text-6xl">
+              {item.name[lang]}
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
+              {item.detail[lang]}
+            </p>
+            <p className="mt-5 text-[1.4em] leading-tight text-[#f3d7a1]">
+              {item.price}
+            </p>
+            <div className="mt-6">
+              <Button onClick={() => onSelect(item)}>{t.featuredCta}</Button>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <div className="relative">
+        <MenuSideDecor />
+
+        <section className="relative z-10 mx-auto max-w-3xl px-4 py-14 text-center sm:px-5 sm:py-16">
+          <p className="text-xs uppercase tracking-[0.22em] text-[#b18c58]">
             {t.menuKicker}
           </p>
-          <h1 className="font-title mt-3 text-4xl sm:text-5xl md:text-6xl">
-            {t.menuTitle}
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
-            {t.menuHint}
+          <h2 className="font-title mt-3 text-3xl sm:text-4xl">{t.menuLeadTitle}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
+            {t.menuLead}
           </p>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-5 sm:py-16">
-        <p className="text-xs uppercase tracking-[0.22em] text-[#b18c58]">
-          {t.menuKicker}
-        </p>
-        <h2 className="font-title mt-3 text-3xl sm:text-4xl">{t.menuLeadTitle}</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
-          {t.menuLead}
-        </p>
-      </section>
-
-      <div className="mx-auto max-w-6xl space-y-16 px-4 sm:space-y-20 sm:px-5">
-        {grouped.map((group, index) => (
-          <div key={group.id}>
-            <section>
+        <div className="relative z-10 mx-auto max-w-6xl space-y-16 px-4 sm:space-y-20 sm:px-5 xl:px-8">
+          {grouped.map((group) => (
+            <section key={group.id}>
               <h3
                 className={`mb-6 text-center text-2xl text-[#f3d7a1] sm:mb-8 sm:text-3xl ${
                   lang === "ja" || lang === "zh" ? "font-kanji" : "font-script"
@@ -71,12 +97,20 @@ export function MenuPage({ lang, t, grouped, onSelect }: MenuPageProps) {
                 {group.label[lang]}
               </h3>
               <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-                {group.items.map((item) => (
+                {group.items.map((item) => {
+                  const isOmakase = FEATURED_IDS.includes(
+                    item.id as (typeof FEATURED_IDS)[number]
+                  )
+                  return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => onSelect(item)}
-                    className="group overflow-hidden rounded-[0.5rem] bg-[#10182c] text-start transition hover:bg-[#15203a]"
+                    className={`group overflow-hidden rounded-[0.5rem] bg-[#070b16] text-start transition hover:bg-[#0a1220] ${
+                      isOmakase
+                        ? ""
+                        : "shadow-[0_4px_10px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.07)] hover:-translate-y-px hover:shadow-[0_6px_12px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.1)]"
+                    }`}
                   >
                     <div className="aspect-square overflow-hidden">
                       <img
@@ -95,56 +129,12 @@ export function MenuPage({ lang, t, grouped, onSelect }: MenuPageProps) {
                       </p>
                     </div>
                   </button>
-                ))}
+                  )
+                })}
               </div>
             </section>
-
-            {index === 1 &&
-              featured.map((item, featuredIndex) => (
-                <section
-                  key={item.id}
-                  className="mt-16 overflow-hidden rounded-[0.5rem] bg-[#10182c] sm:mt-20 lg:grid lg:grid-cols-2"
-                >
-                  <button
-                    type="button"
-                    onClick={() => onSelect(item)}
-                    className={`block h-[240px] w-full overflow-hidden sm:h-[320px] lg:h-[420px] ${
-                      featuredIndex === 1 ? "lg:order-2" : ""
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.name[lang]}
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-                  <div
-                    className={`flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 ${
-                      featuredIndex === 1 ? "lg:order-1" : ""
-                    }`}
-                  >
-                    <p className="text-xs uppercase tracking-[0.22em] text-[#b18c58]">
-                      {t.featuredKicker}
-                    </p>
-                    <h3 className="font-title mt-3 text-3xl sm:text-4xl">
-                      {item.name[lang]}
-                    </h3>
-                    <p className="mt-4 text-sm leading-7 text-white/70">
-                      {item.detail[lang]}
-                    </p>
-                    <p className="mt-5 text-[1.4em] leading-tight text-[#f3d7a1]">
-                      {item.price}
-                    </p>
-                    <div className="mt-6">
-                      <Button onClick={() => onSelect(item)}>
-                        {t.featuredCta}
-                      </Button>
-                    </div>
-                  </div>
-                </section>
-              ))}
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       <ReserveSection

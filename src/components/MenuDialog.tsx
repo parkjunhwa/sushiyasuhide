@@ -95,7 +95,7 @@ export function MenuDialog({
     <Dialog open={!!item} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         closeLabel={closeLabel}
-        className="flex flex-col gap-0 overflow-hidden"
+        className="flex flex-col gap-0 overflow-hidden bg-[#070b16]"
       >
         {item && category && (
           <div

@@ -35,7 +35,9 @@ export default function App() {
   const [lang, setLang] = useState<Lang>("en")
   const [section, setSection] = useState<SectionId>("intro")
   const [selected, setSelected] = useState<MenuItem | null>(null)
+  const [menuHeaderSolid, setMenuHeaderSolid] = useState(false)
   const t = copy[lang]
+  const overlayHeader = section === "menu"
 
   const grouped = useMemo(
     () =>
@@ -52,6 +54,21 @@ export default function App() {
     document.documentElement.dir = current?.dir ?? "ltr"
   }, [lang])
 
+  useEffect(() => {
+    if (section !== "menu") {
+      setMenuHeaderSolid(false)
+      return
+    }
+
+    const onScroll = () => {
+      setMenuHeaderSolid(window.scrollY > 28)
+    }
+
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [section])
+
   function go(next: SectionId) {
     setSection(next)
     window.scrollTo({ top: 0, behavior: "smooth" })
@@ -60,7 +77,17 @@ export default function App() {
   return (
     <>
       <div className="flex min-h-dvh flex-col overflow-x-clip bg-[#0c1326] text-white">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0c1326]/90 pt-[var(--safe-top)] backdrop-blur">
+      <header
+        className={
+          overlayHeader
+            ? `fixed inset-x-0 top-0 z-40 pt-[var(--safe-top)] transition-colors ${
+                menuHeaderSolid
+                  ? "border-b border-white/10 bg-[#0c1326]/88 backdrop-blur"
+                  : "border-b border-transparent bg-transparent"
+              }`
+            : "sticky top-0 z-40 border-b border-white/10 bg-[#0c1326]/90 pt-[var(--safe-top)] backdrop-blur"
+        }
+      >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 py-3 pl-[max(1rem,var(--safe-left))] pr-[max(1rem,var(--safe-right))] sm:py-4 sm:pl-[max(1.25rem,var(--safe-left))] sm:pr-[max(1.25rem,var(--safe-right))]">
           <button onClick={() => go("intro")} className="min-w-0 shrink">
             <img
