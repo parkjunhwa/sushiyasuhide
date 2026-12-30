@@ -68,8 +68,8 @@ export function ReserveSection({
             </span>
           </a>
         </div>
-        <a href={PHONE_HREF} className="mt-4 md:hidden">
-          <Button>
+        <a href={PHONE_HREF} className="mt-4 w-full max-w-xl md:hidden">
+          <Button className="w-full">
             <Phone className="h-4 w-4" />
             {callNow}
           </Button>

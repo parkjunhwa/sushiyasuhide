@@ -315,7 +315,7 @@ export function PhotoRiver({
       >
         <DialogContent
           closeLabel={closeLabel}
-          className="w-[min(94vw,560px)] overflow-hidden bg-[#0c1326] sm:w-[min(88vw,620px)]"
+          className="w-[min(94vw,560px)] gap-0 overflow-hidden bg-[#0c1326] sm:w-[min(88vw,620px)]"
         >
           {activePhoto && activeIndex !== null && (
             <>
@@ -323,16 +323,16 @@ export function PhotoRiver({
               <DialogDescription className="sr-only">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
               </DialogDescription>
-              <div className="relative flex items-center justify-center bg-black/40 px-10 py-8 sm:px-12 sm:py-10">
+              <div className="relative overflow-hidden">
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className="max-h-[min(76dvh,calc(100dvh-8rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space)))] w-full rounded-[0.5rem] object-contain"
+                  className="h-[min(72dvh,calc(100dvh-8rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space)))] w-full object-cover"
                 />
                 <button
                   type="button"
                   onClick={() => showPhoto(activeIndex - 1)}
-                  className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:start-4"
+                  className="absolute start-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white/90 backdrop-blur-[2px] hover:bg-black/50 sm:start-4"
                   aria-label={prevLabel}
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -340,7 +340,7 @@ export function PhotoRiver({
                 <button
                   type="button"
                   onClick={() => showPhoto(activeIndex + 1)}
-                  className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:end-4"
+                  className="absolute end-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white/90 backdrop-blur-[2px] hover:bg-black/50 sm:end-4"
                   aria-label={nextLabel}
                 >
                   <ChevronRight className="h-5 w-5" />
