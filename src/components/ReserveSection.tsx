@@ -1,4 +1,5 @@
 import { Mail, Phone } from "lucide-react"
+import { ParallaxImage } from "@/components/ParallaxImage"
 import { Button } from "@/components/ui/button"
 
 const PHONE_HREF = "tel:+14085550199"
@@ -28,10 +29,11 @@ export function ReserveSection({
 
   return (
     <section className="relative isolate mt-16 min-h-[420px] overflow-hidden sm:mt-20 sm:min-h-[480px]">
-      <img
+      <ParallaxImage
         src="/images/gallery/gallery-06-dining.jpg"
         alt=""
-        className="absolute inset-0 h-full w-full object-cover"
+        amount={0.28}
+        scale={1.22}
       />
       <div className="absolute inset-0 bg-[#070e1c]/78" />
       <div className="relative mx-auto flex min-h-[420px] max-w-4xl flex-col items-center justify-center px-4 py-16 text-center sm:min-h-[480px] sm:px-5">

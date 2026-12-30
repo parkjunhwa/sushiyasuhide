@@ -1,3 +1,4 @@
+import { ParallaxImage } from "@/components/ParallaxImage"
 import { Button } from "@/components/ui/button"
 import { ReserveSection } from "@/components/ReserveSection"
 import { menuItems, type MenuItem } from "@/data/menu"
@@ -26,10 +27,11 @@ export function MenuPage({ lang, t, grouped, onSelect }: MenuPageProps) {
   return (
     <div>
       <section className="relative isolate min-h-[52svh] overflow-hidden sm:min-h-[62svh]">
-        <img
+        <ParallaxImage
           src="/images/chef-cooking.jpg"
           alt={t.cooking}
-          className="absolute inset-0 h-full w-full object-cover"
+          amount={0.28}
+          scale={1.22}
         />
         <div className="absolute inset-0 bg-[#0c1326]/55" />
         <div className="relative mx-auto flex min-h-[52svh] max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:min-h-[62svh] sm:px-5">
