@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>audio decode test</title>
+<pre id="out">running...</pre>
+<script>
+(async () => {
+  const out = document.getElementById('out');
+  const result = { ua: navigator.userAgent };
+  const audioEl = document.createElement('audio');
+  result.canPlay = {
+    mp4Opus: audioEl.canPlayType('audio/mp4; codecs="Opus"'),
+    mp4opus: audioEl.canPlayType('audio/mp4; codecs="opus"'),
+    mp4: audioEl.canPlayType('audio/mp4'),
+    mpeg: audioEl.canPlayType('audio/mpeg'),
+  };
+  try {
+    const ctx = new AudioContext();
+    const res = await fetch('/audio/yasuhide-loop.m4a');
+    const buf = await res.arrayBuffer();
+    result.fetch = { status: res.status, type: res.headers.get('content-type'), bytes: buf.byteLength };
+    try {
+      const decoded = await ctx.decodeAudioData(buf.slice(0));
+      result.decode = { ok: true, duration: decoded.duration, channels: decoded.numberOfChannels, sampleRate: decoded.sampleRate };
+    } catch (e) {
+      result.decode = { ok: false, error: String(e) };
+    }
+    await ctx.close();
+  } catch (e) {
+    result.decodeSetup = String(e);
+  }
+  try {
+    const a = new Audio('/audio/yasuhide-loop.m4a');
+    a.muted = true;
+    const playResult = await Promise.race([
+      a.play().then(() => 'played'),
+      new Promise((resolve) => setTimeout(() => resolve('timeout'), 2500)),
+    ]);
+    result.audioEl = { playResult, duration: a.duration, readyState: a.readyState, error: a.error && a.error.code };
+    a.pause();
+  } catch (e) {
+    result.audioEl = { ok: false, error: String(e) };
+  }
+  out.textContent = JSON.stringify(result, null, 2);
+  document.title = result.decode && result.decode.ok ? 'DECODE_OK' : 'DECODE_FAIL';
+})();
+</script>
