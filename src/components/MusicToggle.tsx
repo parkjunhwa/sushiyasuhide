@@ -8,7 +8,7 @@ type MusicToggleProps = {
 }
 
 const TARGET_VOLUME = 0.34
-const LOOP_SRC = "/audio/yasuhide-loop.wav?v=3"
+const LOOP_SRC = "/audio/yasuhide-loop.mp3?v=1"
 
 export function MusicToggle({ onLabel, offLabel }: MusicToggleProps) {
   const [playing, setPlaying] = useState(false)

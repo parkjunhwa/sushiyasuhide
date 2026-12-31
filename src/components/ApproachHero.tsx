@@ -73,6 +73,7 @@ export function ApproachHero({ imageSrc, imageAlt, children }: ApproachHeroProps
       const mask = 1 - approach
 
       shop.style.transform = `translate3d(-50%, ${y.toFixed(2)}vh, 0) scale(${scale.toFixed(3)})`
+      shop.style.opacity = approach.toFixed(3)
       enter.style.transform = `scale(${zoom.toFixed(3)})`
       image.style.setProperty("--approach-mask", mask.toFixed(3))
       copy.style.opacity = String(1 - enterZoom)
@@ -86,6 +87,7 @@ export function ApproachHero({ imageSrc, imageAlt, children }: ApproachHeroProps
 
     const reset = () => {
       shop.style.transform = "translate3d(-50%, 0, 0) scale(1)"
+      shop.style.opacity = "1"
       enter.style.transform = "scale(1)"
       image.style.setProperty("--approach-mask", "0")
       copy.style.opacity = "1"
@@ -126,7 +128,7 @@ export function ApproachHero({ imageSrc, imageAlt, children }: ApproachHeroProps
         <NightSea />
         <div
           ref={shopRef}
-          className="approach-shop absolute bottom-0 left-1/2 z-[2] w-[min(160vw,1800px)] origin-bottom will-change-transform"
+          className="approach-shop absolute bottom-0 left-1/2 z-[2] w-[min(160vw,1800px)] origin-bottom opacity-0 will-change-transform"
         >
           <div
             ref={enterRef}

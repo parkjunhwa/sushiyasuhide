@@ -44,6 +44,11 @@ export const copy = {
     viewMenu: "View menu",
     findUs: "Find us",
     entrance: "Restaurant entrance",
+    noren: "Noren curtain at the restaurant entrance",
+    beforeKicker: "Welcome",
+    beforeTitle: "A pause before the curtain",
+    beforeBody:
+      "Sample copy for the open doorway. Seasonal fish, warm rice, and a quiet counter wait just beyond the noren.",
     cooking: "At the counter",
     host: "Reception host",
     hours: [
@@ -128,6 +133,11 @@ export const copy = {
     viewMenu: "メニューを見る",
     findUs: "アクセス",
     entrance: "店舗入口",
+    noren: "店先の暖簾",
+    beforeKicker: "ようこそ",
+    beforeTitle: "暖簾が閉じる前のひととき",
+    beforeBody:
+      "暖簾が中央で合う前に読むためのサンプル文です。その先には、旬の魚、温かいシャリ、静かなカウンターがあります。",
     cooking: "カウンターの仕事",
     host: "受付のスタッフ",
     hours: [
@@ -212,6 +222,11 @@ export const copy = {
     viewMenu: "메뉴 보기",
     findUs: "오시는 길",
     entrance: "식당 입구",
+    noren: "식당 입구의 노렌 커튼",
+    beforeKicker: "어서 오세요",
+    beforeTitle: "노렌이 닫히기 전의 자리",
+    beforeBody:
+      "커튼이 가운데로 모이기 전에 읽는 예시 글입니다. 노렌 너머에는 제철 생선, 따뜻한 밥, 고요한 카운터가 기다립니다.",
     cooking: "카운터의 조리",
     host: "안내 데스크 직원",
     hours: [
@@ -296,6 +311,11 @@ export const copy = {
     viewMenu: "查看菜单",
     findUs: "交通指南",
     entrance: "餐厅入口",
+    noren: "餐厅入口的暖帘",
+    beforeKicker: "欢迎",
+    beforeTitle: "暖帘合上之前",
+    beforeBody:
+      "这是暖帘在中间合上之前阅读的示例文字。帘后是时令鱼鲜、温热米饭和安静的料理台。",
     cooking: "料理台前的工作",
     host: "接待员",
     hours: [
@@ -377,6 +397,11 @@ export const copy = {
     viewMenu: "Ver menú",
     findUs: "Cómo llegar",
     entrance: "Entrada del restaurante",
+    noren: "Cortina noren en la entrada del restaurante",
+    beforeKicker: "Bienvenida",
+    beforeTitle: "Una pausa antes de la cortina",
+    beforeBody:
+      "Texto de muestra para el umbral abierto. Pescado de temporada, arroz templado y una barra tranquila esperan al otro lado del noren.",
     cooking: "En la barra",
     host: "Anfitriona de recepción",
     hours: [
@@ -461,6 +486,11 @@ export const copy = {
     viewMenu: "Voir le menu",
     findUs: "Accès",
     entrance: "Entrée du restaurant",
+    noren: "Rideau noren à l'entrée du restaurant",
+    beforeKicker: "Bienvenue",
+    beforeTitle: "Une pause avant le rideau",
+    beforeBody:
+      "Texte d’exemple pour le seuil encore ouvert. Poisson de saison, riz tiède et comptoir calme attendent derrière le noren.",
     cooking: "Au comptoir",
     host: "Hôtesse d'accueil",
     hours: [
@@ -545,6 +575,11 @@ export const copy = {
     viewMenu: "Menü ansehen",
     findUs: "Anfahrt",
     entrance: "Eingang des Restaurants",
+    noren: "Noren-Vorhang am Eingang des Restaurants",
+    beforeKicker: "Willkommen",
+    beforeTitle: "Eine Pause vor dem Vorhang",
+    beforeBody:
+      "Beispieltext für den offenen Eingang. Saisonfisch, warmer Reis und eine ruhige Theke warten hinter dem Noren.",
     cooking: "An der Theke",
     host: "Empfangsmitarbeiterin",
     hours: [
@@ -629,6 +664,11 @@ export const copy = {
     viewMenu: "Ver cardápio",
     findUs: "Como chegar",
     entrance: "Entrada do restaurante",
+    noren: "Cortina noren na entrada do restaurante",
+    beforeKicker: "Bem-vindo",
+    beforeTitle: "Uma pausa antes da cortina",
+    beforeBody:
+      "Texto de exemplo para a entrada ainda aberta. Peixe da estação, arroz morno e um balcão quieto esperam além do noren.",
     cooking: "No balcão",
     host: "Recepcionista",
     hours: [
@@ -713,6 +753,11 @@ export const copy = {
     viewMenu: "Vedi il menu",
     findUs: "Come arrivare",
     entrance: "Ingresso del ristorante",
+    noren: "Tenda noren all'ingresso del ristorante",
+    beforeKicker: "Benvenuti",
+    beforeTitle: "Una pausa prima della tenda",
+    beforeBody:
+      "Testo di esempio per la soglia ancora aperta. Pesce di stagione, riso caldo e un bancone quieto attendono oltre il noren.",
     cooking: "Al bancone",
     host: "Host di reception",
     hours: [
@@ -797,6 +842,11 @@ export const copy = {
     viewMenu: "Xem thực đơn",
     findUs: "Chỉ đường",
     entrance: "Lối vào nhà hàng",
+    noren: "Rèm noren ở lối vào nhà hàng",
+    beforeKicker: "Chào mừng",
+    beforeTitle: "Khoảng dừng trước khi rèm khép",
+    beforeBody:
+      "Đoạn mẫu để đọc khi lối vào còn mở. Cá theo mùa, cơm ấm và quầy yên tĩnh đang chờ phía sau tấm noren.",
     cooking: "Tại quầy",
     host: "Nhân viên lễ tân",
     hours: [
@@ -881,6 +931,11 @@ export const copy = {
     viewMenu: "عرض القائمة",
     findUs: "كيفية الوصول",
     entrance: "مدخل المطعم",
+    noren: "ستارة نورين عند مدخل المطعم",
+    beforeKicker: "أهلاً بكم",
+    beforeTitle: "وقفة قبل أن تُغلق الستارة",
+    beforeBody:
+      "نص تجريبي للمدخل وهو ما يزال مفتوحاً. سمك الموسم والأرز الدافئ والمنضدة الهادئة تنتظر خلف النورين.",
     cooking: "عند المنضدة",
     host: "موظفة الاستقبال",
     hours: [

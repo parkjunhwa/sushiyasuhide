@@ -12,6 +12,7 @@ import { DirectionsPage } from "@/components/DirectionsPage"
 import { MenuDialog } from "@/components/MenuDialog"
 import { MenuPage } from "@/components/MenuPage"
 import { MusicToggle } from "@/components/MusicToggle"
+import { NorenCurtain } from "@/components/NorenCurtain"
 import { PhotoRiver } from "@/components/PhotoRiver"
 import { Button } from "@/components/ui/button"
 import {
@@ -31,13 +32,19 @@ const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY
 
 type SectionId = "intro" | "menu" | "directions"
 
+function sectionFromSearch(): SectionId {
+  const value = new URLSearchParams(window.location.search).get("section")
+  if (value === "menu" || value === "directions" || value === "intro") return value
+  return "intro"
+}
+
 export default function App() {
   const [lang, setLang] = useState<Lang>("en")
-  const [section, setSection] = useState<SectionId>("intro")
+  const [section, setSection] = useState<SectionId>(sectionFromSearch)
   const [selected, setSelected] = useState<MenuItem | null>(null)
-  const [menuHeaderSolid, setMenuHeaderSolid] = useState(false)
+  const [headerSolid, setHeaderSolid] = useState(false)
   const t = copy[lang]
-  const overlayHeader = section === "menu"
+  const overlayHeader = section === "menu" || section === "intro"
 
   const grouped = useMemo(
     () =>
@@ -55,13 +62,13 @@ export default function App() {
   }, [lang])
 
   useEffect(() => {
-    if (section !== "menu") {
-      setMenuHeaderSolid(false)
+    if (section !== "menu" && section !== "intro") {
+      setHeaderSolid(false)
       return
     }
 
     const onScroll = () => {
-      setMenuHeaderSolid(window.scrollY > 28)
+      setHeaderSolid(window.scrollY > 28)
     }
 
     onScroll()
@@ -71,6 +78,10 @@ export default function App() {
 
   function go(next: SectionId) {
     setSection(next)
+    const url = new URL(window.location.href)
+    if (next === "intro") url.searchParams.delete("section")
+    else url.searchParams.set("section", next)
+    window.history.replaceState(null, "", url)
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
@@ -81,7 +92,7 @@ export default function App() {
         className={
           overlayHeader
             ? `fixed inset-x-0 top-0 z-40 pt-[var(--safe-top)] transition-colors ${
-                menuHeaderSolid
+                headerSolid
                   ? "border-b border-white/10 bg-[#0c1326]/88 backdrop-blur"
                   : "border-b border-transparent bg-transparent"
               }`
@@ -172,17 +183,59 @@ export default function App() {
               </div>
             </ApproachHero>
 
-            <section className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-5 sm:py-28">
-              <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
-                {t.houseKicker}
-              </p>
-              <h2 className="font-title mt-3 text-3xl sm:text-4xl md:text-5xl">
-                {t.houseTitle}
-              </h2>
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/70 sm:text-base">
-                {t.houseBody}
-              </p>
-            </section>
+            <NorenCurtain
+              imageSrc="/images/noren-curtain.png"
+              imageAlt={t.noren}
+              before={
+                <section className="noren-before-copy mx-auto w-full max-w-2xl px-10 py-16 text-center sm:px-5">
+                  <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
+                    {t.beforeKicker}
+                  </p>
+                  <h2 className="font-title mt-3 text-3xl sm:text-4xl md:text-5xl">
+                    {t.beforeTitle}
+                  </h2>
+                  <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-8">
+                    {t.beforeBody}
+                  </p>
+                </section>
+              }
+            >
+              <section className="noren-intro-copy mx-auto w-full max-w-4xl px-4 py-16 text-center sm:px-5 sm:py-20">
+                <p className="font-script text-2xl text-[#f3d7a1] sm:text-3xl">
+                  {t.houseKicker}
+                </p>
+                <h2 className="font-title mt-3 text-3xl sm:text-4xl md:text-5xl">
+                  {t.houseTitle}
+                </h2>
+                <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-8">
+                  {t.houseBody}
+                </p>
+                <div className="mt-10 grid gap-8 text-left sm:mt-12 sm:grid-cols-2 sm:gap-10">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.18em] text-[#b18c58]">
+                      {t.craftKicker}
+                    </p>
+                    <h3 className="font-title mt-2 text-2xl sm:text-3xl">
+                      {t.craftTitle}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-white/68">
+                      {t.craftBody}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.18em] text-[#b18c58]">
+                      {t.roomKicker}
+                    </p>
+                    <h3 className="font-title mt-2 text-2xl sm:text-3xl">
+                      {t.roomTitle}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-white/68">
+                      {t.roomBody}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </NorenCurtain>
 
             <PhotoRiver
               photos={galleryPhotos}

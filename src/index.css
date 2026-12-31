@@ -133,6 +133,19 @@ body {
 
   .approach-shop {
     transform: translate3d(-50%, 0, 0) scale(1) !important;
+    opacity: 1 !important;
+  }
+
+  .noren-stage,
+  .noren-half {
+    transform: none !important;
+  }
+
+  .noren-before,
+  .noren-intro {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
   }
 
   .room-host {
@@ -241,6 +254,19 @@ body {
   .hero-scroll-cue span {
     font-size: 0.78rem;
   }
+
+  .noren-rod {
+    top: calc(5.4rem + var(--safe-top));
+  }
+
+  .noren-tie {
+    top: calc(5.4rem + var(--safe-top) - 0.82rem);
+  }
+
+  .noren-cloth {
+    top: calc(7.05rem + var(--safe-top));
+    height: calc(100% - 10.15rem - var(--safe-top));
+  }
 }
 
 .hero-scroll-cue-icon {
@@ -261,6 +287,229 @@ body {
   50% {
     transform: translateY(5px);
   }
+}
+
+.noren-before {
+  opacity: 1;
+  will-change: opacity, transform;
+}
+
+.noren-before-copy {
+  padding-top: calc(5.5rem + var(--safe-top));
+  padding-bottom: calc(4.5rem + var(--mobile-nav-space));
+}
+
+.noren-before-stacked {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.noren-intro {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.noren-intro-stacked {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.noren-intro-copy {
+  padding-top: calc(5.5rem + var(--safe-top));
+  padding-bottom: calc(5.5rem + var(--mobile-nav-space));
+}
+
+@media (max-width: 767px) {
+  .noren-intro-copy {
+    padding-top: 3.5rem;
+    padding-bottom: calc(6.5rem + var(--mobile-nav-space));
+  }
+}
+
+.noren-half {
+  z-index: 4;
+  overflow: visible;
+}
+
+.noren-rod {
+  position: absolute;
+  top: calc(6.25rem + var(--safe-top));
+  left: 0.55rem;
+  right: 0.55rem;
+  z-index: 3;
+  height: 1.2rem;
+  overflow: visible;
+  border-radius: 999px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #d7b07a 0%,
+      #a8753d 28%,
+      #7a4e24 62%,
+      #4a2d14 100%
+    );
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 226, 180, 0.42),
+    inset 0 -2px 3px rgba(40, 20, 8, 0.45);
+}
+
+.noren-rod::before,
+.noren-rod::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 35% 30%, #e0bc86, #8a5a2c 58%, #3f2610 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  transform: translateY(-50%);
+}
+
+.noren-rod::before {
+  left: -0.28rem;
+}
+
+.noren-rod::after {
+  right: -0.28rem;
+}
+
+.noren-tie {
+  position: absolute;
+  top: calc(6.25rem + var(--safe-top) - 0.82rem);
+  z-index: 5;
+  width: 1.28rem;
+  height: 2.85rem;
+  margin-left: -0.64rem;
+  pointer-events: none;
+}
+
+.noren-tie-start {
+  left: 0;
+  margin-left: 0;
+}
+
+.noren-tie-end {
+  right: 0;
+  left: auto;
+  margin-left: 0;
+}
+
+.noren-tie-arch {
+  position: absolute;
+  top: 0;
+  left: 0.04rem;
+  right: 0.04rem;
+  height: 0.98rem;
+  border: 3px solid #2a3c58;
+  border-bottom: 0;
+  border-radius: 0.82rem 0.82rem 0 0;
+  background:
+    linear-gradient(180deg, #314564 0%, #1c2b44 62%, #132033 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(214, 226, 245, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.32);
+}
+
+.noren-tie-band {
+  position: absolute;
+  top: 0.78rem;
+  left: 0.14rem;
+  right: 0.14rem;
+  height: 1.22rem;
+  border-radius: 0.1rem;
+  background:
+    linear-gradient(
+      90deg,
+      #10192c 0%,
+      #243650 34%,
+      #3a4e6c 50%,
+      #243650 66%,
+      #10192c 100%
+    );
+  box-shadow:
+    inset 1px 0 0 rgba(214, 226, 245, 0.12),
+    inset -1px 0 0 rgba(0, 0, 0, 0.32),
+    0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.noren-tie-knot {
+  position: absolute;
+  top: 1.86rem;
+  left: 50%;
+  width: 0.92rem;
+  height: 0.52rem;
+  margin-left: -0.46rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 38% 32%, #4a6080, #243650 60%, #132033 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.noren-tie-knot::before,
+.noren-tie-knot::after {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  width: 0.26rem;
+  height: 0.52rem;
+  border-radius: 0 0 0.18rem 0.18rem;
+  background: linear-gradient(180deg, #2c3f5c, #132033);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.noren-tie-knot::before {
+  left: 0.12rem;
+  transform: rotate(-24deg);
+}
+
+.noren-tie-knot::after {
+  right: 0.12rem;
+  transform: rotate(24deg);
+}
+
+.noren-cloth {
+  position: absolute;
+  z-index: 1;
+  top: calc(7.95rem + var(--safe-top));
+  right: 0;
+  bottom: 3.1rem;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% - 11.05rem - var(--safe-top));
+  background: #0c1326;
+}
+
+.noren-cast-shadow {
+  position: absolute;
+  right: 4%;
+  bottom: 0.35rem;
+  left: 4%;
+  height: 3.4rem;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 18%,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.34) 38%,
+      transparent 72%
+    );
+  filter: blur(8px);
+}
+
+.noren-cast-shadow::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  right: 2%;
+  left: 2%;
+  height: 1.1rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent);
+  filter: blur(3px);
 }
 
 .approach-shop-image {
