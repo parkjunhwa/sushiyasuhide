@@ -13,10 +13,10 @@ type NorenCurtainProps = {
   children?: ReactNode
 }
 
-const CLOSE_START = 0.16
-const CLOSE_END = 0.58
+const OPEN_START = 0.16
+const OPEN_END = 0.58
 const LIFT_END = 0.86
-const START_OPEN = 0.9
+const MAX_OPEN = 0.9
 const PLEATS_PER_HALF = 6
 const PLEATS_PER_HALF_MOBILE = 4
 
@@ -189,6 +189,7 @@ export function NorenCurtain({
   const stageRef = useRef<HTMLDivElement>(null)
   const beforeRef = useRef<HTMLDivElement>(null)
   const introRef = useRef<HTMLDivElement>(null)
+  const introBgRef = useRef<HTMLDivElement>(null)
   const leftRef = useRef<HTMLDivElement>(null)
   const rightRef = useRef<HTMLDivElement>(null)
   const leftCanvasRef = useRef<HTMLCanvasElement>(null)
@@ -253,21 +254,25 @@ export function NorenCurtain({
 
     const apply = (progress: number) => {
       const intro = introRef.current
+      const introBg = introBgRef.current
       const preview = beforeRef.current
-      const close = phaseProgress(progress, CLOSE_START, CLOSE_END)
-      const lift = phaseProgress(progress, CLOSE_END, LIFT_END)
-      const open = START_OPEN * (1 - close)
-      const reveal = phaseProgress(progress, CLOSE_END + 0.04, LIFT_END)
-      const previewOut = phaseProgress(progress, CLOSE_START, CLOSE_START + 0.18)
+      const open = MAX_OPEN * phaseProgress(progress, OPEN_START, OPEN_END)
+      const lift = phaseProgress(progress, OPEN_END, LIFT_END)
+      const reveal = phaseProgress(progress, OPEN_END + 0.04, LIFT_END)
+      const previewIn = phaseProgress(progress, OPEN_START, OPEN_START + 0.22)
+      const previewOut = phaseProgress(progress, OPEN_END, OPEN_END + 0.16)
+      const previewVisible = previewIn * (1 - previewOut)
+
+      if (introBg) introBg.style.opacity = reveal.toFixed(3)
 
       left.style.transform = `translate3d(${(-open * 100).toFixed(3)}%, 0, 0)`
       right.style.transform = `translate3d(${(open * 100).toFixed(3)}%, 0, 0)`
       stage.style.transform = `translate3d(0, ${(-lift * 112).toFixed(3)}%, 0)`
 
       if (preview) {
-        preview.style.opacity = (1 - previewOut).toFixed(3)
-        preview.style.transform = `translate3d(0, ${(previewOut * -18).toFixed(2)}px, 0)`
-        preview.style.pointerEvents = previewOut < 0.2 ? "auto" : "none"
+        preview.style.opacity = previewVisible.toFixed(3)
+        preview.style.transform = `translate3d(0, ${((1 - previewIn) * 18 - previewOut * 18).toFixed(2)}px, 0)`
+        preview.style.pointerEvents = previewVisible > 0.8 ? "auto" : "none"
       }
 
       if (intro && window.innerWidth >= 768) {
@@ -283,6 +288,7 @@ export function NorenCurtain({
 
     const reset = () => {
       const intro = introRef.current
+      const introBg = introBgRef.current
       const preview = beforeRef.current
       left.style.transform = "translate3d(0, 0, 0)"
       right.style.transform = "translate3d(0, 0, 0)"
@@ -297,6 +303,7 @@ export function NorenCurtain({
         intro.style.transform = "translate3d(0, 0, 0)"
         intro.style.pointerEvents = "auto"
       }
+      if (introBg) introBg.style.opacity = "1"
     }
 
     const update = () => {
@@ -326,13 +333,17 @@ export function NorenCurtain({
   return (
     <>
     {stackBefore ? (
-      <div ref={beforeRef} className="noren-before noren-before-stacked relative z-0 bg-[#0c1326]">
+      <div ref={beforeRef} className="noren-before noren-before-stacked relative z-0 bg-[var(--section-welcome)]">
         {before}
       </div>
     ) : null}
     <section
       ref={sectionRef}
-      className={reduceMotion ? "relative bg-[#0c1326]" : "relative h-[400svh] bg-[#0c1326]"}
+      className={
+        reduceMotion
+          ? "relative bg-[#0c1326]"
+          : "relative h-[400svh] bg-[#0c1326]"
+      }
     >
       <div
         className={
@@ -345,10 +356,16 @@ export function NorenCurtain({
         {before && !stackBefore ? (
           <div
             ref={beforeRef}
-            className="noren-before absolute inset-0 z-0 flex items-center justify-center"
+            className="noren-before absolute inset-0 z-0 flex items-center justify-center bg-[var(--section-welcome)]"
           >
             {before}
           </div>
+        ) : null}
+        {children && !stackIntro ? (
+          <div
+            ref={introBgRef}
+            className="absolute inset-0 bg-[var(--section-house)] opacity-0"
+          />
         ) : null}
         {children && !stackIntro ? (
           <div
@@ -372,21 +389,17 @@ export function NorenCurtain({
                 key={index}
                 className={
                   index === 0
-                    ? "noren-tie noren-tie-start"
+                    ? "noren-loop noren-loop-start"
                     : index === pleatsPerHalf
-                      ? "noren-tie noren-tie-end"
-                      : "noren-tie"
+                      ? "noren-loop noren-loop-end"
+                      : "noren-loop"
                 }
                 style={
                   index === 0 || index === pleatsPerHalf
                     ? undefined
                     : { left: `${(index / pleatsPerHalf) * 100}%` }
                 }
-              >
-                <span className="noren-tie-arch" />
-                <span className="noren-tie-band" />
-                <span className="noren-tie-knot" />
-              </span>
+              />
             ))}
             <canvas
               ref={leftCanvasRef}
@@ -404,21 +417,17 @@ export function NorenCurtain({
                 key={index}
                 className={
                   index === 0
-                    ? "noren-tie noren-tie-start"
+                    ? "noren-loop noren-loop-start"
                     : index === pleatsPerHalf
-                      ? "noren-tie noren-tie-end"
-                      : "noren-tie"
+                      ? "noren-loop noren-loop-end"
+                      : "noren-loop"
                 }
                 style={
                   index === 0 || index === pleatsPerHalf
                     ? undefined
                     : { left: `${(index / pleatsPerHalf) * 100}%` }
                 }
-              >
-                <span className="noren-tie-arch" />
-                <span className="noren-tie-band" />
-                <span className="noren-tie-knot" />
-              </span>
+              />
             ))}
             <canvas
               ref={rightCanvasRef}
@@ -432,7 +441,7 @@ export function NorenCurtain({
       </div>
     </section>
     {stackIntro ? (
-      <div ref={introRef} className="noren-intro noren-intro-stacked relative z-0 bg-[#0c1326]">
+      <div ref={introRef} className="noren-intro noren-intro-stacked relative z-0 bg-[var(--section-house)]">
         {children}
       </div>
     ) : null}

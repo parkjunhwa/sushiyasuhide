@@ -6,6 +6,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { useModalSwipe } from "@/lib/useModalSwipe"
 import {
   clamp,
   prefersReducedMotion,
@@ -59,6 +60,11 @@ export function PhotoRiver({
   const activeIndexRef = useRef<number | null>(null)
   const activePhoto = activeIndex === null ? null : photos[activeIndex]
   activeIndexRef.current = activeIndex
+  const swipeHandlers = useModalSwipe((delta) => {
+    const index = activeIndexRef.current
+    if (index === null) return
+    showPhoto(index + delta)
+  })
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -225,8 +231,8 @@ export function PhotoRiver({
       ref={sectionRef}
       className={
         reduceMotion
-          ? "relative bg-[#0c1326] py-16"
-          : "relative h-[640vh] bg-[#0c1326] md:h-[700vh]"
+          ? "relative bg-[var(--section-gallery)] py-16"
+          : "relative h-[640vh] bg-[var(--section-gallery)] md:h-[700vh]"
       }
     >
       <div
@@ -287,7 +293,7 @@ export function PhotoRiver({
                     alt=""
                     className="photo-river-image absolute inset-0 h-full w-full object-cover will-change-transform"
                   />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0c1326]/80 to-transparent px-4 py-4 text-start text-xs tracking-[0.16em] text-white/70">
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--section-gallery)]/80 to-transparent px-4 py-4 text-start text-xs tracking-[0.16em] text-white/70">
                     {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
                   </span>
                 </button>
@@ -315,43 +321,43 @@ export function PhotoRiver({
       >
         <DialogContent
           closeLabel={closeLabel}
-          className="w-[min(94vw,560px)] gap-0 overflow-hidden bg-[#0c1326] sm:w-[min(88vw,620px)]"
+          className="w-[min(calc(100dvw-2.75rem-var(--safe-left)-var(--safe-right)),45rem,calc((100dvh-1.25rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space))*4/3))] gap-0 overflow-visible overflow-y-visible bg-[#070b16]"
         >
           {activePhoto && activeIndex !== null && (
-            <>
+            <div className="relative touch-pan-y select-none" {...swipeHandlers}>
               <DialogTitle className="sr-only">{activePhoto.alt}</DialogTitle>
               <DialogDescription className="sr-only">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
               </DialogDescription>
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden rounded-[0.5rem]">
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className="h-[min(82dvh,calc(100dvh-1.25rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space)))] w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover"
                 />
-                <button
-                  type="button"
-                  onClick={() => showPhoto(activeIndex - 1)}
-                  className="absolute start-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white/90 backdrop-blur-[2px] hover:bg-black/50 sm:start-4"
-                  aria-label={prevLabel}
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => showPhoto(activeIndex + 1)}
-                  className="absolute end-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white/90 backdrop-blur-[2px] hover:bg-black/50 sm:end-4"
-                  aria-label={nextLabel}
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
                 <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 text-center text-xs tracking-[0.16em] text-white/90 sm:bottom-4">
                   <span className="rounded-full bg-black/30 px-3 py-1.5 backdrop-blur-[2px]">
                     {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
                   </span>
                 </p>
               </div>
-            </>
+              <button
+                type="button"
+                onClick={() => showPhoto(activeIndex - 1)}
+                className="absolute start-0 top-1/2 z-20 -translate-y-1/2 touch-manipulation rounded-full border border-white/20 bg-[#0c1326] p-2.5 text-white hover:bg-[#1a2744] ltr:-translate-x-1/2 rtl:translate-x-1/2"
+                aria-label={prevLabel}
+              >
+                <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => showPhoto(activeIndex + 1)}
+                className="absolute end-0 top-1/2 z-20 -translate-y-1/2 touch-manipulation rounded-full border border-white/20 bg-[#0c1326] p-2.5 text-white hover:bg-[#1a2744] ltr:translate-x-1/2 rtl:-translate-x-1/2"
+                aria-label={nextLabel}
+              >
+                <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+              </button>
+            </div>
           )}
         </DialogContent>
       </Dialog>

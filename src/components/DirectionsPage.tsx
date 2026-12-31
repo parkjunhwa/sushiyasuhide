@@ -32,27 +32,32 @@ type DirectionsPageProps = {
   copy: DirectionsCopy
   mapEmbed: string
   mapQuery: string
+  mapLang: string
 }
 
-export function DirectionsPage({ copy, mapEmbed, mapQuery }: DirectionsPageProps) {
+export function DirectionsPage({
+  copy,
+  mapEmbed,
+  mapQuery,
+  mapLang,
+}: DirectionsPageProps) {
   const [copied, setCopied] = useState(false)
-  const [mapHeight, setMapHeight] = useState("100dvh")
+  const [mapShift, setMapShift] = useState(0)
+  const encoded = encodeURIComponent(mapQuery)
 
   useEffect(() => {
     const header = document.querySelector("header")
     const sync = () => {
-      const headerHeight = header?.getBoundingClientRect().height ?? 0
-      setMapHeight(`calc(100dvh - ${headerHeight}px)`)
+      setMapShift((header?.getBoundingClientRect().height ?? 0) + 104)
     }
     sync()
     window.addEventListener("resize", sync)
     return () => window.removeEventListener("resize", sync)
   }, [])
-  const encoded = encodeURIComponent(mapQuery)
-  const googleUrl = `https://www.google.com/maps/dir/?api=1&destination=${encoded}`
+  const googleUrl = `https://www.google.com/maps/dir/?api=1&destination=${encoded}&hl=${mapLang}`
   const appleUrl = `https://maps.apple.com/?daddr=${encoded}`
   const wazeUrl = `https://www.waze.com/ul?q=${encoded}&navigate=yes`
-  const shareUrl = `https://www.google.com/maps/search/?api=1&query=${encoded}`
+  const shareUrl = `https://www.google.com/maps/search/?api=1&query=${encoded}&hl=${mapLang}`
 
   async function writeClipboard(text: string) {
     try {
@@ -107,17 +112,20 @@ export function DirectionsPage({ copy, mapEmbed, mapQuery }: DirectionsPageProps
 
   return (
     <>
-      <section
-        className="relative w-full overflow-hidden bg-[#0c1326]"
-        style={{ height: mapHeight }}
-      >
+      <section className="relative h-dvh w-full overflow-hidden bg-[#0c1326]">
         <iframe
+          key={mapEmbed}
           title="Google Map"
           src={mapEmbed}
-          className="map-dark absolute inset-0 h-full w-full border-0"
+          className="map-dark absolute left-0 w-full border-0"
+          style={{
+            top: -mapShift,
+            height: `calc(100% + ${mapShift}px)`,
+          }}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0c1326]/72 via-[#0c1326]/28 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0c1326] via-[#0c1326]/55 to-transparent" />
         <ScrollCue delayMs={700} />
       </section>

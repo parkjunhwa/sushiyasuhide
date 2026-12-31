@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dialog"
 import { categories, menuItems, type MenuItem } from "@/data/menu"
 import type { Lang } from "@/i18n"
+import { useModalSwipe } from "@/lib/useModalSwipe"
 
 type MenuDialogProps = {
   item: MenuItem | null
@@ -37,12 +38,17 @@ export function MenuDialog({
   onClose,
   onSelect,
 }: MenuDialogProps) {
-  const touchStartX = useRef<number | null>(null)
   const detailsRef = useRef<HTMLDivElement>(null)
+  const indexRef = useRef(-1)
   const index = item ? menuItems.findIndex((entry) => entry.id === item.id) : -1
+  indexRef.current = index
   const category = item
     ? categories.find((entry) => entry.id === item.category)
     : undefined
+  const swipeHandlers = useModalSwipe((delta) => {
+    if (indexRef.current < 0) return
+    showAt(indexRef.current + delta)
+  })
 
   function showAt(nextIndex: number) {
     onSelect(menuItems[wrapIndex(nextIndex, menuItems.length)])
@@ -95,48 +101,20 @@ export function MenuDialog({
     <Dialog open={!!item} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         closeLabel={closeLabel}
-        className="flex flex-col gap-0 overflow-hidden bg-[#070b16]"
+        className="flex w-[min(calc(100dvw-2.75rem-var(--safe-left)-var(--safe-right)),45rem,calc((100dvh-1.25rem-var(--safe-top)-var(--safe-bottom)-var(--mobile-nav-space)-13rem)*4/3))] flex-col gap-0 overflow-visible overflow-y-visible bg-[#070b16]"
       >
         {item && category && (
           <div
-            className="flex min-h-0 flex-1 flex-col"
-            onTouchStart={(event) => {
-              touchStartX.current = event.changedTouches[0]?.clientX ?? null
-            }}
-            onTouchEnd={(event) => {
-              const startX = touchStartX.current
-              const endX = event.changedTouches[0]?.clientX
-              touchStartX.current = null
-              if (startX == null || endX == null) return
-              const delta = endX - startX
-              if (Math.abs(delta) < 40) return
-              const rtl = document.documentElement.dir === "rtl"
-              const goingNext = rtl ? delta > 0 : delta < 0
-              step(goingNext ? 1 : -1)
-            }}
+            className="relative flex min-h-0 flex-1 flex-col touch-pan-y select-none"
+            {...swipeHandlers}
           >
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[0.5rem]">
             <div className="relative shrink-0">
               <img
                 src={item.image}
                 alt={item.name[lang]}
-                className="h-[min(11rem,28dvh)] w-full rounded-t-[0.5rem] object-cover sm:h-[min(16rem,34dvh)]"
+                className="aspect-[4/3] w-full rounded-t-[0.5rem] object-cover"
               />
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:start-4"
-                aria-label={prevLabel}
-              >
-                <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
-              </button>
-              <button
-                type="button"
-                onClick={() => step(1)}
-                className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/75 sm:end-4"
-                aria-label={nextLabel}
-              >
-                <ChevronRight className="h-5 w-5 rtl:rotate-180" />
-              </button>
             </div>
 
             <div
@@ -189,6 +167,23 @@ export function MenuDialog({
                 <p className="text-sm leading-7 text-white/75">{item.detail[lang]}</p>
               </div>
             </div>
+          </div>
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              className="absolute start-0 top-1/2 z-20 -translate-y-1/2 touch-manipulation rounded-full border border-white/20 bg-[#0c1326] p-2.5 text-white hover:bg-[#1a2744] ltr:-translate-x-1/2 rtl:translate-x-1/2"
+              aria-label={prevLabel}
+            >
+              <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+            </button>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              className="absolute end-0 top-1/2 z-20 -translate-y-1/2 touch-manipulation rounded-full border border-white/20 bg-[#0c1326] p-2.5 text-white hover:bg-[#1a2744] ltr:translate-x-1/2 rtl:-translate-x-1/2"
+              aria-label={nextLabel}
+            >
+              <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+            </button>
           </div>
         )}
       </DialogContent>

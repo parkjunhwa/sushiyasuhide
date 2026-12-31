@@ -17,11 +17,15 @@ export function MusicToggle({ onLabel, offLabel }: MusicToggleProps) {
   const bufferRef = useRef<AudioBuffer | null>(null)
   const sourceRef = useRef<AudioBufferSourceNode | null>(null)
   const loadRef = useRef<Promise<AudioBuffer> | null>(null)
+  const abortRef = useRef<AbortController | null>(null)
+  const wantPlayRef = useRef(false)
   const offsetRef = useRef(0)
   const startedAtRef = useRef(0)
 
   useEffect(() => {
     return () => {
+      wantPlayRef.current = false
+      abortLoad()
       stopSource()
       void ctxRef.current?.close()
       ctxRef.current = null
@@ -30,6 +34,12 @@ export function MusicToggle({ onLabel, offLabel }: MusicToggleProps) {
       loadRef.current = null
     }
   }, [])
+
+  function abortLoad() {
+    abortRef.current?.abort()
+    abortRef.current = null
+    if (!bufferRef.current) loadRef.current = null
+  }
 
   function stopSource() {
     const source = sourceRef.current
@@ -64,11 +74,18 @@ export function MusicToggle({ onLabel, offLabel }: MusicToggleProps) {
     if (!bufferRef.current) {
       if (!loadRef.current) {
         const ctx = ctxRef.current
-        loadRef.current = fetch(LOOP_SRC)
+        const abort = new AbortController()
+        abortRef.current = abort
+        loadRef.current = fetch(LOOP_SRC, { signal: abort.signal })
           .then((response) => response.arrayBuffer())
           .then((bytes) => ctx.decodeAudioData(bytes.slice(0)))
+          .catch((error) => {
+            loadRef.current = null
+            throw error
+          })
       }
       bufferRef.current = await loadRef.current
+      abortRef.current = null
     }
     return {
       ctx: ctxRef.current,
@@ -78,14 +95,19 @@ export function MusicToggle({ onLabel, offLabel }: MusicToggleProps) {
   }
 
   async function toggle() {
-    if (playing) {
+    if (playing || wantPlayRef.current) {
+      wantPlayRef.current = false
+      abortLoad()
       stopSource()
       setPlaying(false)
+      void ctxRef.current?.suspend()
       return
     }
 
+    wantPlayRef.current = true
     try {
       const { ctx, gain, buffer } = await ensureReady()
+      if (!wantPlayRef.current) return
       stopSource()
       const source = ctx.createBufferSource()
       source.buffer = buffer
@@ -98,7 +120,10 @@ export function MusicToggle({ onLabel, offLabel }: MusicToggleProps) {
       sourceRef.current = source
       setPlaying(true)
     } catch {
-      setPlaying(false)
+      if (wantPlayRef.current) {
+        wantPlayRef.current = false
+        setPlaying(false)
+      }
     }
   }
 

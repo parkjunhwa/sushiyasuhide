@@ -1,12 +1,6 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Selima";
-  src: url("/fonts/Selima.ttf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Crimson Text";
   src: url("/fonts/CrimsonText-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -50,6 +44,10 @@
   --ocean: #0c1326;
   --gold: #b18c58;
   --cream: #f3d7a1;
+  --section-welcome: #000000;
+  --section-house: #241e1a;
+  --section-gallery: #1c100e;
+  --section-footer: #090d14;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -151,6 +149,10 @@ body {
   .room-host {
     transform: none !important;
     opacity: 1 !important;
+  }
+
+  .breathing-cursor-stick {
+    transition: none;
   }
 
   .photo-river-track,
@@ -259,13 +261,14 @@ body {
     top: calc(5.4rem + var(--safe-top));
   }
 
-  .noren-tie {
-    top: calc(5.4rem + var(--safe-top) - 0.82rem);
+  .noren-loop {
+    top: calc(5.08rem + var(--safe-top));
+    height: 2.42rem;
   }
 
   .noren-cloth {
-    top: calc(7.05rem + var(--safe-top));
-    height: calc(100% - 10.15rem - var(--safe-top));
+    top: calc(6.28rem + var(--safe-top));
+    height: calc(100% - 9.38rem - var(--safe-top));
   }
 }
 
@@ -290,7 +293,7 @@ body {
 }
 
 .noren-before {
-  opacity: 1;
+  opacity: 0;
   will-change: opacity, transform;
 }
 
@@ -334,12 +337,12 @@ body {
 .noren-rod {
   position: absolute;
   top: calc(6.25rem + var(--safe-top));
-  left: 0.55rem;
-  right: 0.55rem;
+  left: -2.5rem;
+  right: -2.5rem;
   z-index: 3;
   height: 1.2rem;
   overflow: visible;
-  border-radius: 999px;
+  border-radius: 0;
   pointer-events: none;
   background:
     linear-gradient(
@@ -355,132 +358,60 @@ body {
     inset 0 -2px 3px rgba(40, 20, 8, 0.45);
 }
 
-.noren-rod::before,
-.noren-rod::after {
+.noren-loop {
+  position: absolute;
+  top: calc(5.88rem + var(--safe-top));
+  z-index: 5;
+  width: 0.92rem;
+  height: 2.55rem;
+  margin-left: -0.46rem;
+  pointer-events: none;
+  border-radius: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #152238 0%,
+      #0e172b 34%,
+      #0c1326 62%,
+      #0c1326 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(214, 226, 245, 0.1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset -1px 0 0 rgba(0, 0, 0, 0.22);
+}
+
+.noren-loop::after {
   content: "";
   position: absolute;
-  top: 50%;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 35% 30%, #e0bc86, #8a5a2c 58%, #3f2610 100%);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
-  transform: translateY(-50%);
+  top: 1.18rem;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: #0c1326;
 }
 
-.noren-rod::before {
-  left: -0.28rem;
-}
-
-.noren-rod::after {
-  right: -0.28rem;
-}
-
-.noren-tie {
-  position: absolute;
-  top: calc(6.25rem + var(--safe-top) - 0.82rem);
-  z-index: 5;
-  width: 1.28rem;
-  height: 2.85rem;
-  margin-left: -0.64rem;
-  pointer-events: none;
-}
-
-.noren-tie-start {
+.noren-loop-start {
   left: 0;
   margin-left: 0;
 }
 
-.noren-tie-end {
+.noren-loop-end {
   right: 0;
   left: auto;
   margin-left: 0;
 }
 
-.noren-tie-arch {
-  position: absolute;
-  top: 0;
-  left: 0.04rem;
-  right: 0.04rem;
-  height: 0.98rem;
-  border: 3px solid #2a3c58;
-  border-bottom: 0;
-  border-radius: 0.82rem 0.82rem 0 0;
-  background:
-    linear-gradient(180deg, #314564 0%, #1c2b44 62%, #132033 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(214, 226, 245, 0.16),
-    0 1px 2px rgba(0, 0, 0, 0.32);
-}
-
-.noren-tie-band {
-  position: absolute;
-  top: 0.78rem;
-  left: 0.14rem;
-  right: 0.14rem;
-  height: 1.22rem;
-  border-radius: 0.1rem;
-  background:
-    linear-gradient(
-      90deg,
-      #10192c 0%,
-      #243650 34%,
-      #3a4e6c 50%,
-      #243650 66%,
-      #10192c 100%
-    );
-  box-shadow:
-    inset 1px 0 0 rgba(214, 226, 245, 0.12),
-    inset -1px 0 0 rgba(0, 0, 0, 0.32),
-    0 2px 5px rgba(0, 0, 0, 0.3);
-}
-
-.noren-tie-knot {
-  position: absolute;
-  top: 1.86rem;
-  left: 50%;
-  width: 0.92rem;
-  height: 0.52rem;
-  margin-left: -0.46rem;
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 38% 32%, #4a6080, #243650 60%, #132033 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
-}
-
-.noren-tie-knot::before,
-.noren-tie-knot::after {
-  content: "";
-  position: absolute;
-  top: 0.3rem;
-  width: 0.26rem;
-  height: 0.52rem;
-  border-radius: 0 0 0.18rem 0.18rem;
-  background: linear-gradient(180deg, #2c3f5c, #132033);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-}
-
-.noren-tie-knot::before {
-  left: 0.12rem;
-  transform: rotate(-24deg);
-}
-
-.noren-tie-knot::after {
-  right: 0.12rem;
-  transform: rotate(24deg);
-}
-
 .noren-cloth {
   position: absolute;
   z-index: 1;
-  top: calc(7.95rem + var(--safe-top));
+  top: calc(7.12rem + var(--safe-top));
   right: 0;
   bottom: 3.1rem;
   left: 0;
   display: block;
   width: 100%;
-  height: calc(100% - 11.05rem - var(--safe-top));
+  height: calc(100% - 10.22rem - var(--safe-top));
   background: #0c1326;
 }
 
@@ -545,7 +476,10 @@ body {
 }
 
 .font-script {
-  font-family: "Selima", "Times New Roman", serif;
+  font-family: "Crimson Text", "Apple Myungjo", "Yuji Syuku", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .font-title {
@@ -559,17 +493,27 @@ body {
   font-weight: 400;
 }
 
-html[lang="ja"] .font-title {
+html[lang="ja"] .font-title,
+html[lang="ja"] .font-script {
   font-family: "Yuji Syuku", "Crimson Text", serif;
   font-weight: 400;
+  font-style: normal;
   letter-spacing: 0.04em;
 }
 
 html[lang="zh-Hans"] .font-title,
-html[lang="zh-Hans"] .font-kanji {
+html[lang="zh-Hans"] .font-kanji,
+html[lang="zh-Hans"] .font-script {
   font-family: "Yuji Syuku", "Songti SC", "STSong", "Noto Serif SC", serif;
   font-weight: 400;
+  font-style: normal;
   letter-spacing: 0.04em;
+}
+
+html[lang="ko"] .font-script {
+  font-family: "Apple Myungjo", "Crimson Text", serif;
+  font-style: normal;
+  letter-spacing: 0.02em;
 }
 
 html[lang="ar"] body {
@@ -581,6 +525,7 @@ html[lang="ar"] .font-script,
 html[lang="ar"] .font-kanji {
   font-family: "Geeza Pro", "Noto Naskh Arabic", "Times New Roman", serif;
   font-weight: 600;
+  font-style: normal;
   letter-spacing: 0;
 }
 
@@ -623,7 +568,7 @@ html[lang="ar"] .font-kanji {
   z-index: 10000;
   width: 3rem;
   height: 3rem;
-  margin: -0.15rem 0 0 -0.3rem;
+  margin: -1.5rem 0 0 -1.5rem;
   pointer-events: none;
   opacity: 0;
 }
@@ -636,4 +581,28 @@ html[lang="ar"] .font-kanji {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
+}
+
+.breathing-cursor-stick {
+  transform-box: view-box;
+  transition: transform 140ms ease;
+}
+
+.breathing-cursor-stick-left {
+  transform: translateX(-3.15px);
+  transform-origin: -3.15px 0px;
+}
+
+.breathing-cursor-stick-right {
+  transform: translateX(3.15px);
+  transform-origin: 3.15px 0px;
+}
+
+.breathing-cursor.is-pressed .breathing-cursor-stick-left {
+  transform: translateX(-0.35px) rotate(8deg);
+}
+
+.breathing-cursor.is-pressed .breathing-cursor-stick-right {
+  transform: translateX(0.35px) rotate(-8deg);
 }

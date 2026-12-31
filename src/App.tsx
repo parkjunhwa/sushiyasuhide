@@ -28,7 +28,14 @@ import { categories, menuItems, type MenuItem } from "@/data/menu"
 import { copy, languages, type Lang } from "@/i18n"
 
 const MAP_QUERY = "5255 Peachtree Blvd Suite 106, Chamblee, GA 30341"
-const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=15&output=embed`
+
+function mapLanguage(lang: Lang) {
+  return lang === "zh" ? "zh-CN" : lang
+}
+
+function mapEmbedUrl(lang: Lang) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=15&hl=${mapLanguage(lang)}&output=embed`
+}
 
 type SectionId = "intro" | "menu" | "directions"
 
@@ -44,7 +51,8 @@ export default function App() {
   const [selected, setSelected] = useState<MenuItem | null>(null)
   const [headerSolid, setHeaderSolid] = useState(false)
   const t = copy[lang]
-  const overlayHeader = section === "menu" || section === "intro"
+  const overlayHeader =
+    section === "menu" || section === "intro" || section === "directions"
 
   const grouped = useMemo(
     () =>
@@ -62,7 +70,7 @@ export default function App() {
   }, [lang])
 
   useEffect(() => {
-    if (section !== "menu" && section !== "intro") {
+    if (section !== "menu" && section !== "intro" && section !== "directions") {
       setHeaderSolid(false)
       return
     }
@@ -260,11 +268,16 @@ export default function App() {
         )}
 
         {section === "directions" && (
-          <DirectionsPage copy={t} mapEmbed={MAP_EMBED} mapQuery={MAP_QUERY} />
+          <DirectionsPage
+            copy={t}
+            mapEmbed={mapEmbedUrl(lang)}
+            mapQuery={MAP_QUERY}
+            mapLang={mapLanguage(lang)}
+          />
         )}
       </main>
 
-      <footer className="border-t border-white/10 bg-[#0a1020] pb-[calc(8.15rem+var(--safe-bottom))] pt-10 sm:pt-12 md:pb-[max(2rem,var(--safe-bottom))]">
+      <footer className="border-t border-white/10 bg-[var(--section-footer)] pb-[calc(8.15rem+var(--safe-bottom))] pt-10 sm:pt-12 md:pb-[max(2rem,var(--safe-bottom))]">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-5 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_0.9fr]">
           <div>
             <img
@@ -347,7 +360,7 @@ export default function App() {
           <button
             key={id}
             onClick={() => go(id)}
-            className={`min-w-0 rounded-full px-1 py-2 text-center text-[13px] font-bold uppercase leading-tight tracking-[0.04em] ${
+            className={`min-w-0 rounded-full px-1 py-2 text-center text-[13px] font-bold leading-tight tracking-[0.04em] ${
               section === id
                 ? "bg-[#b18c58] text-[#0c1326]"
                 : "text-white/80 hover:bg-white/10 hover:text-white"
